@@ -21,12 +21,16 @@ A **Page** whose content is compressed inside itself and unpacked at load.
 _Avoid_: Compressed page, bundled page, minified page
 
 **Library**:
-A personal or team collection of components and themes that **Authors** built in earlier sessions. Its entries are copied into a **Page**'s source rather than depended on.
+A personal or team collection of components and **Themes** that **Authors** built in earlier sessions. Its entries are copied into a **Page**'s source rather than depended on.
 _Avoid_: Registry, marketplace, package
 
 **Design system**:
 The tokens, reset and base components that Solofold itself ships for every **Page** to use. Unlike a **Library**, Solofold maintains it, and it is used in place rather than copied in.
-_Avoid_: UI kit, component library, theme
+_Avoid_: UI kit, component library
+
+**Theme**:
+A set of values for the **Design system**'s tokens that gives a **Page** its own look in light and dark. A Theme kept in a **Library** can be reused across **Pages**.
+_Avoid_: Skin, palette, preset
 
 **Task**:
 A prompt asking for a **Page**, or a change to one, paired with a hidden grader that decides whether the result passes.
