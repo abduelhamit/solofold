@@ -1,16 +1,16 @@
 // PROTOTYPE runner: one isolated Author session per (model, arm, task, trial), then hidden grading.
-// usage: node run.mjs [--only model/arm/task/trial] [--concurrency 4]
+// usage: node run.mjs [--only model/arm/task/trial] [--concurrency 4] | --regrade <task>
 // Resumable: skips any run already in results/runs.jsonl.
 import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
-import { readFileSync, appendFileSync, existsSync, mkdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { gzipSync, brotliCompressSync, constants } from "node:zlib";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
 const exec = promisify(execFile);
 const here = import.meta.dirname;
-const { values: args } = parseArgs({ options: { only: { type: "string" }, concurrency: { type: "string", default: "4" } } });
+const { values: args } = parseArgs({ options: { only: { type: "string" }, regrade: { type: "string" }, concurrency: { type: "string", default: "4" } } });
 
 const WORK = process.env.WORK_DIR; // outside the repo, so an Author can't see the graders or other arms
 if (!WORK) throw new Error("WORK_DIR is not set");
@@ -29,14 +29,18 @@ for (const model of MODELS) for (const arm of ARMS) for (const task of TASKS) fo
 }
 console.log(`${jobs.length} runs to do`);
 
+const BASH_OK = ["pnpm build", "pnpm run build", "ls", "cat", "head", "tail", "find", "grep", "wc", "echo"];
 const claudeArgs = (model) => [
-  "-p", "--model", model, "--output-format", "json",
+  "-p", "--model", model, "--output-format", "stream-json", "--verbose",
   "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence",
   "--permission-mode", "dontAsk", "--max-budget-usd", "3",
-  "--allowedTools", "Read", "Write", "Edit", "Glob", "Grep", "Bash(pnpm build)", "Bash(pnpm run build)", "Bash(pnpm build *)", "Bash(ls *)", "Bash(cat *)", "Bash(head *)", "Bash(tail *)",
+  // Without this, one denied compound command convinces the Author that Bash is off and it never builds.
+  "--append-system-prompt", `Bash is restricted in this session: only ${BASH_OK.join(", ")} are allowed, alone or chained. Any other program is denied; a denial means only that command was refused, not that Bash is unavailable. Create and edit files with the Write and Edit tools.`,
+  "--allowedTools", "Read", "Write", "Edit", "Glob", "Grep", ...BASH_OK.flatMap((c) => [`Bash(${c})`, `Bash(${c} *)`]),
   "--disallowedTools", "WebFetch", "WebSearch", "Agent", "Skill", "NotebookEdit",
 ];
 
+// Streams the session to transcript.jsonl and counts the `pnpm build` calls that actually ran.
 function runClaude(job, cwd, prompt) {
   return new Promise((resolve) => {
     const child = spawn("claude", claudeArgs(job.model), { cwd, stdio: ["pipe", "pipe", "pipe"] });
@@ -46,11 +50,15 @@ function runClaude(job, cwd, prompt) {
     const timer = setTimeout(() => child.kill("SIGTERM"), 20 * 60_000);
     child.on("close", (code) => {
       clearTimeout(timer);
-      try {
-        resolve(JSON.parse(out));
-      } catch {
-        resolve({ is_error: true, parse_error: true, code, stdout: out.slice(-2000), stderr: err.slice(-2000) });
-      }
+      writeFileSync(join(cwd, "transcript.jsonl"), out);
+      const msgs = out.split("\n").flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
+      const result = msgs.findLast((m) => m.type === "result");
+      if (!result) return resolve({ is_error: true, parse_error: true, code, stderr: err.slice(-2000) });
+      const buildCalls = new Set(msgs.flatMap((m) => (m.type === "assistant" ? m.message.content : []))
+        .filter((c) => c.type === "tool_use" && c.name === "Bash" && /pnpm (run )?build/.test(c.input.command)).map((c) => c.id));
+      const builds = msgs.flatMap((m) => (m.type === "user" && Array.isArray(m.message.content) ? m.message.content : []))
+        .filter((c) => c.type === "tool_result" && buildCalls.has(c.tool_use_id) && !JSON.stringify(c.content).includes("has been denied")).length;
+      resolve({ ...result, builds_attempted: buildCalls.size, builds_ran: builds });
     });
     child.stdin.end(prompt);
   });
@@ -62,6 +70,25 @@ function sizes(file) {
     raw: buf.length,
     gzip: gzipSync(buf, { level: 9 }).length,
     brotli: brotliCompressSync(buf, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } }).length,
+  };
+}
+
+// Builds the Page in cwd and runs the task's hidden checks.
+async function grade(cwd, task) {
+  const { stdout } = await exec(join(here, "grade.sh"), [cwd, task], { maxBuffer: 64 << 20 }).catch((e) => e);
+  const report = JSON.parse(stdout || '{"build":false}');
+  let checks = { build: report.build !== false, passed: 0, total: 0, failed: [] };
+  if (checks.build) {
+    const tests = report.suites.flatMap((s) => s.specs).flatMap((sp) => sp.tests.map((t) => ({ title: sp.title, r: t.results.at(-1) })));
+    checks.total = tests.length;
+    checks.passed = tests.filter((t) => t.r?.status === "passed").length;
+    checks.failed = tests.filter((t) => t.r?.status !== "passed").map((t) => `${t.title}: ${(t.r?.error?.message ?? t.r?.status ?? "").replace(/\x1b\[[0-9;]*m/g, "").split("\n").slice(0, 4).join(" | ")}`);
+  }
+  const page = join(cwd, "dist", "index.html");
+  return {
+    correct: checks.build && checks.total > 0 && checks.passed === checks.total,
+    checks,
+    size: checks.build && existsSync(page) && statSync(page).size ? sizes(page) : null,
   };
 }
 
@@ -79,22 +106,12 @@ async function runOne(job) {
   const author = await runClaude(job, cwd, prompt);
   const wall_ms = Date.now() - started;
 
-  const { stdout } = await exec(join(here, "grade.sh"), [cwd, job.task], { maxBuffer: 64 << 20 }).catch((e) => e);
-  const report = JSON.parse(stdout || '{"build":false}');
-  let checks = { build: report.build !== false, passed: 0, total: 0, failed: [] };
-  if (checks.build) {
-    const tests = report.suites.flatMap((s) => s.specs).flatMap((sp) => sp.tests.map((t) => ({ title: sp.title, r: t.results.at(-1) })));
-    checks.total = tests.length;
-    checks.passed = tests.filter((t) => t.r?.status === "passed").length;
-    checks.failed = tests.filter((t) => t.r?.status !== "passed").map((t) => `${t.title}: ${(t.r?.error?.message ?? t.r?.status ?? "").replace(/\x1b\[[0-9;]*m/g, "").split("\n").slice(0, 4).join(" | ")}`);
-  }
-  const page = join(cwd, "dist", "index.html");
+  const graded = await grade(cwd, job.task);
   const row = {
     id: job.id, model: job.model, arm: job.arm, task: job.task, trial: job.trial,
-    correct: checks.build && checks.total > 0 && checks.passed === checks.total,
-    checks,
-    size: checks.build && existsSync(page) && statSync(page).size ? sizes(page) : null,
+    ...graded,
     author: {
+      builds_attempted: author.builds_attempted, builds_ran: author.builds_ran,
       is_error: author.is_error, subtype: author.subtype, num_turns: author.num_turns, cost_usd: author.total_cost_usd,
       duration_ms: author.duration_ms, wall_ms, usage: author.usage, permission_denials: (author.permission_denials ?? []).map((d) => JSON.stringify(d.tool_input ?? d).slice(0, 300)),
       parse_error: author.parse_error, stderr: author.stderr,
@@ -102,7 +119,19 @@ async function runOne(job) {
     workdir: cwd,
   };
   appendFileSync(RESULTS, JSON.stringify(row) + "\n");
-  console.log(`${job.id}: ${row.correct ? "PASS" : "fail"} ${checks.passed}/${checks.total} raw=${row.size?.raw ?? "-"} $${author.total_cost_usd?.toFixed(3) ?? "?"} turns=${author.num_turns ?? "?"}`);
+  console.log(`${job.id}: ${row.correct ? "PASS" : "fail"} ${row.checks.passed}/${row.checks.total} raw=${row.size?.raw ?? "-"} $${author.total_cost_usd?.toFixed(3) ?? "?"} turns=${author.num_turns ?? "?"}`);
+}
+
+// --regrade <task>: re-run the (fixed) hidden checks on that task's existing Pages; Author sessions are kept.
+if (args.regrade) {
+  const rows = readFileSync(RESULTS, "utf8").trim().split("\n").map((l) => JSON.parse(l));
+  for (const r of rows.filter((r) => r.task === args.regrade)) {
+    const before = r.correct;
+    Object.assign(r, await grade(r.workdir, r.task));
+    if (before !== r.correct) console.log(`${r.id}: ${before ? "PASS" : "fail"} -> ${r.correct ? "PASS" : "fail"}`);
+  }
+  writeFileSync(RESULTS, rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
+  process.exit(0);
 }
 
 const queue = [...jobs];

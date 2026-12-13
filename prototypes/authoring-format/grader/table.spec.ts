@@ -8,7 +8,9 @@ const total = products.length;
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 const bodyRows = (p: Page) => p.locator("tbody tr");
 const col = async (p: Page, i: number) => (await bodyRows(p).locator(`:is(td,th):nth-child(${i + 1})`).allInnerTexts()).map((s) => s.trim());
-const header = (p: Page, n: string) => p.locator("th").filter({ has: p.getByRole("button", { name: n, exact: true }) });
+// The task asks for a button "labeled with the column name"; a sort indicator after it ("Price ▲") is fine.
+const sortBtn = (p: Page, n: string) => p.getByRole("button", { name: new RegExp(`^\\s*${n}(?![\\w])`) });
+const header = (p: Page, n: string) => p.locator("th").filter({ has: sortBtn(p, n) });
 // getByLabel reads a wrapping <label>'s textContent, which includes the <option>s; the accessible name doesn't.
 const category = (p: Page) => p.getByRole("combobox", { name: "Category", exact: true });
 const status = (p: Page) => p.getByText(/Showing \d+ of \d+ products/);
@@ -29,7 +31,7 @@ test("renders all rows in file order with formatting", async ({ page }) => {
 });
 
 test("sorts numerically and toggles direction", async ({ page }) => {
-  const btn = page.getByRole("button", { name: "Price", exact: true });
+  const btn = sortBtn(page, "Price");
   await btn.click();
   await expect(header(page, "Price")).toHaveAttribute("aria-sort", "ascending");
   const asc = [...products].sort((a, b) => a.price - b.price).map((p) => usd(p.price));
@@ -37,7 +39,7 @@ test("sorts numerically and toggles direction", async ({ page }) => {
   await btn.click();
   await expect(header(page, "Price")).toHaveAttribute("aria-sort", "descending");
   expect(await col(page, 2)).toEqual([...asc].reverse());
-  await page.getByRole("button", { name: "Stock", exact: true }).click();
+  await sortBtn(page, "Stock").click();
   await expect(header(page, "Stock")).toHaveAttribute("aria-sort", "ascending");
   expect([null, "none"]).toContain(await header(page, "Price").getAttribute("aria-sort"));
   const stock = (await col(page, 3)).map(Number);
@@ -45,9 +47,9 @@ test("sorts numerically and toggles direction", async ({ page }) => {
 });
 
 test("sorts text columns", async ({ page }) => {
-  await page.getByRole("button", { name: "Name", exact: true }).click();
+  await sortBtn(page, "Name").click();
   expect(await col(page, 0)).toEqual(products.map((p) => p.name).sort((a, b) => a.localeCompare(b)));
-  await page.getByRole("button", { name: "Name", exact: true }).click();
+  await sortBtn(page, "Name").click();
   expect(await col(page, 0)).toEqual(products.map((p) => p.name).sort((a, b) => b.localeCompare(a)));
 });
 

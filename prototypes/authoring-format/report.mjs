@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const rows = readFileSync(join(import.meta.dirname, "results", "runs.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+const rows = readFileSync(process.argv[2] ?? join(import.meta.dirname, "results", "runs.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
 
 const wilson = (k, n, z = 1.96) => {
   if (!n) return [0, 0];
@@ -48,6 +48,8 @@ const group = (key) => [...Map.groupBy(rows, key)].sort(([a], [b]) => a.localeCo
 
 console.log(`# Authoring format: ${rows.length} runs`);
 console.log("\nSizes are medians over correct Pages only. Tokens include cache reads.");
+const noBuild = rows.filter((r) => !(r.author.builds_ran > 0));
+console.log(`Runs where the Author never ran \`pnpm build\`: ${noBuild.length}${noBuild.length ? ` (${noBuild.map((r) => r.id).join(", ")})` : ""}.`);
 table("By arm (both models)", group((r) => r.arm));
 table("By arm and model", group((r) => `${r.arm} · ${r.model.replace("claude-", "")}`));
 table("By arm and task", group((r) => `${r.arm} · ${r.task}`));

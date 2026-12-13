@@ -101,9 +101,10 @@ const text = van.state("");
 
 input({ value: text, oninput: (e: Event) => (text.val = (e.target as HTMLInputElement).value) });
 input({ type: "checkbox", checked: () => todo.done, onchange: () => toggle(todo.id) });
+// Props are set before children are added, so a select's `value` prop has no options to match yet. Mark the option instead.
 select(
-  { value: plan, onchange: (e: Event) => (plan.val = (e.target as HTMLSelectElement).value) },
-  option({ value: "free" }, "Free"),
+  { onchange: (e: Event) => (plan.val = (e.target as HTMLSelectElement).value) },
+  ["free", "pro"].map((p) => option({ value: p, selected: () => plan.val === p }, p)),
 );
 form(
   {
@@ -146,4 +147,5 @@ box.focus(); // in an event handler
 - `div(List())` renders once. `div(List)` or `div(() => ...)` re-renders on change.
 - Reading `.val` outside a function binding captures it once: `p(count.val)` never updates. Use `p(count)` or `p(() => count.val)`.
 - A function child that returns `null` removes itself for good. Return `""`.
+- `select({ value: x }, option(...))` selects nothing: props are set before the options exist. Use `selected` on each `option`.
 - Re-rendering a subtree replaces its elements, including a focused input. Keep inputs outside list bindings that re-run while the user types.

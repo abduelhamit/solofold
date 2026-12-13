@@ -62,7 +62,7 @@ setState((s) => {
 setState((s) => ({ ...s, todos: s.todos.filter((t) => t.id !== id) })); // return a value to remove
 
 state.todos.length; // reads are reactive, property by property
-JSON.stringify(snapshot(state.todos)); // plain copy for serialization
+snapshot(state.todos); // plain, untracked copy: in an effect compute it does not track nested changes
 ```
 
 There are no path setters (`setState("todos", 0, "done", true)` is gone): use a draft callback.
@@ -88,7 +88,7 @@ createEffect(
 );
 
 createEffect(
-  () => JSON.stringify(snapshot(state.todos)), // track the whole list in compute
+  () => JSON.stringify(state.todos), // stringifying reads, and so tracks, every nested property
   (json) => localStorage.setItem("key", json),
 );
 
@@ -104,13 +104,13 @@ Never write signals or stores inside a component body, memo or effect compute: w
 
 ```tsx
 <ul>
-  <For each={state.todos} fallback={<li>Nothing yet</li>}>
+  <For each={state.todos}>
     {(todo, i) => <li>{i() + 1}. {todo.text}</li>}
   </For>
 </ul>
 ```
 
-In the default `<For>`, `todo` is the item (a value) and `i` is an accessor. Read item fields **inside JSX**, not at the top of the callback, or they freeze. Use `<For each={...} keyed={false}>` (where `item` becomes an accessor: `item()`) for primitive lists. `Index` is gone.
+`<For fallback={...}>` renders its fallback in place of the items. In the default `<For>`, `todo` is the item (a value) and `i` is an accessor. Read item fields **inside JSX**, not at the top of the callback, or they freeze. Use `<For each={...} keyed={false}>` (where `item` becomes an accessor: `item()`) for primitive lists. `Index` is gone.
 
 ## Conditionals
 
