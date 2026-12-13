@@ -7,7 +7,7 @@ A Library is a git repository, or a local directory, laid out as `components/<Na
 - **Dependencies:** the imports.
 - **Example:** an optional `@example`.
 
-A Library's version is its commit. We chose this because the Author reads types well, a manifest is a second source of truth that drifts, and teams already share and review code through their git host.
+We chose this because the Author reads types well, a manifest is a second source of truth that drifts, and teams already share and review code through their git host.
 
 ## Considered Options
 
@@ -18,5 +18,6 @@ A Library's version is its commit. We chose this because the Author reads types 
 ## Consequences
 
 - The `components/<Name>/` layout and the rules for entries are an interface: every Library ever written depends on them.
-- Provenance and staleness are git facts. A copied component records `<library>@<commit>:components/<Name>` in a header line, and `solofold outdated` compares it against the Library's local clone.
+- Provenance doesn't depend on git, because a Library may be a plain directory. A copied component records `<lib>:components/<Name>#<hash>` in a header line, where the hash covers the entry's files. `solofold outdated` compares that hash with the entry as it is in the Library now, and with the copy itself. Without the original version, a later update command can't do a three-way merge from the header alone.
+- `solofold contribute` commits only when the Library is a git working copy. With a plain directory, it just writes the files.
 - A Library can't hold anything a git repository can't hold, such as prebuilt artifacts. Nothing in v0 needs it to.
