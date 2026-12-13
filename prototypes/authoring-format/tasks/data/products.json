@@ -1,0 +1,282 @@
+[
+  {
+    "id": 1,
+    "name": "Steel Chair",
+    "category": "Furniture",
+    "price": 296.75,
+    "stock": 82
+  },
+  {
+    "id": 2,
+    "name": "Maple Pen Holder",
+    "category": "Office",
+    "price": 259.37,
+    "stock": 60
+  },
+  {
+    "id": 3,
+    "name": "Copper Pendant",
+    "category": "Lighting",
+    "price": 2025.86,
+    "stock": 230
+  },
+  {
+    "id": 4,
+    "name": "Oak Planter",
+    "category": "Outdoor",
+    "price": 280.4,
+    "stock": 144
+  },
+  {
+    "id": 5,
+    "name": "Steel Planter",
+    "category": "Outdoor",
+    "price": 339.87,
+    "stock": 38
+  },
+  {
+    "id": 6,
+    "name": "Slate Desk Lamp",
+    "category": "Lighting",
+    "price": 227.95,
+    "stock": 219
+  },
+  {
+    "id": 7,
+    "name": "Linen Shelf",
+    "category": "Furniture",
+    "price": 173.58,
+    "stock": 227
+  },
+  {
+    "id": 8,
+    "name": "Linen Chair",
+    "category": "Furniture",
+    "price": 374.74,
+    "stock": 41
+  },
+  {
+    "id": 9,
+    "name": "Linen Cutting Board",
+    "category": "Kitchen",
+    "price": 138.03,
+    "stock": 153
+  },
+  {
+    "id": 10,
+    "name": "Steel Floor Lamp",
+    "category": "Lighting",
+    "price": 259.05,
+    "stock": 129
+  },
+  {
+    "id": 11,
+    "name": "Copper Mug Set",
+    "category": "Kitchen",
+    "price": 288.29,
+    "stock": 146
+  },
+  {
+    "id": 12,
+    "name": "Linen Floor Lamp",
+    "category": "Lighting",
+    "price": 356.02,
+    "stock": 0
+  },
+  {
+    "id": 13,
+    "name": "Oak Stool",
+    "category": "Furniture",
+    "price": 257.95,
+    "stock": 114
+  },
+  {
+    "id": 14,
+    "name": "Brass Mug Set",
+    "category": "Kitchen",
+    "price": 361.23,
+    "stock": 226
+  },
+  {
+    "id": 15,
+    "name": "Linen Notebook",
+    "category": "Office",
+    "price": 35.42,
+    "stock": 0
+  },
+  {
+    "id": 16,
+    "name": "Brass Monitor Stand",
+    "category": "Office",
+    "price": 280.01,
+    "stock": 220
+  },
+  {
+    "id": 17,
+    "name": "Linen Pendant",
+    "category": "Lighting",
+    "price": 1733.89,
+    "stock": 0
+  },
+  {
+    "id": 18,
+    "name": "Copper Lantern",
+    "category": "Outdoor",
+    "price": 2350.08,
+    "stock": 242
+  },
+  {
+    "id": 19,
+    "name": "Copper Kettle",
+    "category": "Kitchen",
+    "price": 88.57,
+    "stock": 13
+  },
+  {
+    "id": 20,
+    "name": "Copper Monitor Stand",
+    "category": "Office",
+    "price": 18.09,
+    "stock": 0
+  },
+  {
+    "id": 21,
+    "name": "Brass Lantern",
+    "category": "Outdoor",
+    "price": 19.82,
+    "stock": 215
+  },
+  {
+    "id": 22,
+    "name": "Steel Lantern",
+    "category": "Outdoor",
+    "price": 104.29,
+    "stock": 220
+  },
+  {
+    "id": 23,
+    "name": "Brass Floor Lamp",
+    "category": "Lighting",
+    "price": 228.51,
+    "stock": 155
+  },
+  {
+    "id": 24,
+    "name": "Linen Monitor Stand",
+    "category": "Office",
+    "price": 84.45,
+    "stock": 246
+  },
+  {
+    "id": 25,
+    "name": "Brass Planter",
+    "category": "Outdoor",
+    "price": 1746.17,
+    "stock": 192
+  },
+  {
+    "id": 26,
+    "name": "Slate Bench",
+    "category": "Outdoor",
+    "price": 71.44,
+    "stock": 130
+  },
+  {
+    "id": 27,
+    "name": "Cedar Mug Set",
+    "category": "Kitchen",
+    "price": 305.35,
+    "stock": 0
+  },
+  {
+    "id": 28,
+    "name": "Cedar Desk Lamp",
+    "category": "Lighting",
+    "price": 121.36,
+    "stock": 164
+  },
+  {
+    "id": 29,
+    "name": "Oak Mug Set",
+    "category": "Kitchen",
+    "price": 371.18,
+    "stock": 170
+  },
+  {
+    "id": 30,
+    "name": "Oak Lantern",
+    "category": "Outdoor",
+    "price": 294.61,
+    "stock": 9
+  },
+  {
+    "id": 31,
+    "name": "Oak Desk",
+    "category": "Furniture",
+    "price": 1014.24,
+    "stock": 236
+  },
+  {
+    "id": 32,
+    "name": "Brass Desk",
+    "category": "Furniture",
+    "price": 102.3,
+    "stock": 248
+  },
+  {
+    "id": 33,
+    "name": "Maple Pendant",
+    "category": "Lighting",
+    "price": 375.21,
+    "stock": 30
+  },
+  {
+    "id": 34,
+    "name": "Slate Mug Set",
+    "category": "Kitchen",
+    "price": 1620.13,
+    "stock": 1
+  },
+  {
+    "id": 35,
+    "name": "Slate Desk",
+    "category": "Furniture",
+    "price": 374.63,
+    "stock": 190
+  },
+  {
+    "id": 36,
+    "name": "Maple Mug Set",
+    "category": "Kitchen",
+    "price": 269.74,
+    "stock": 87
+  },
+  {
+    "id": 37,
+    "name": "Slate Cutting Board",
+    "category": "Kitchen",
+    "price": 293.71,
+    "stock": 158
+  },
+  {
+    "id": 38,
+    "name": "Steel Monitor Stand",
+    "category": "Office",
+    "price": 180.22,
+    "stock": 239
+  },
+  {
+    "id": 39,
+    "name": "Linen Bench",
+    "category": "Outdoor",
+    "price": 358.06,
+    "stock": 184
+  },
+  {
+    "id": 40,
+    "name": "Maple Bench",
+    "category": "Outdoor",
+    "price": 324.39,
+    "stock": 0
+  }
+]
