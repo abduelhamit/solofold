@@ -7,6 +7,8 @@ A Library is a git repository, or a local directory, laid out as `components/<Na
 - **Dependencies:** the imports.
 - **Example:** an optional `@example`.
 
+A Library may also hold themes as `themes/<Name>.css`. A theme starts with a one-line `/** description */` and holds one `:root` block that only sets tokens the design system defines, with both color schemes written through `light-dark()`. `solofold add <lib>/themes/<Name>` copies it to `src/themes/`, where it is an ordinary Author stylesheet in the `page` layer. Themes are the only way to reuse a theme across projects, because one project builds exactly one Page.
+
 We chose this because the Author reads types well, a manifest is a second source of truth that drifts, and teams already share and review code through their git host.
 
 ## Considered Options
@@ -17,7 +19,7 @@ We chose this because the Author reads types well, a manifest is a second source
 
 ## Consequences
 
-- The `components/<Name>/` layout and the rules for entries are an interface: every Library ever written depends on them.
-- Provenance doesn't depend on git, because a Library may be a plain directory. A copied component records `<lib>:components/<Name>#<hash>` in a header line, where the hash covers the entry's files. `solofold outdated` compares that hash with the entry as it is in the Library now, and with the copy itself. Without the original version, a later update command can't do a three-way merge from the header alone.
+- The `components/<Name>/` and `themes/<Name>.css` layout and the rules for entries are an interface: every Library ever written depends on them.
+- Provenance doesn't depend on git, because a Library may be a plain directory. A copied entry records `<lib>:components/<Name>#<hash>` or `<lib>:themes/<Name>#<hash>` in a header line (a comment the minifier strips from a theme), where the hash covers the entry's files. `solofold outdated` compares that hash with the entry as it is in the Library now, and with the copy itself. Without the original version, a later update command can't do a three-way merge from the header alone.
 - `solofold contribute` commits only when the Library is a git working copy. With a plain directory, it just writes the files.
 - A Library can't hold anything a git repository can't hold, such as prebuilt artifacts. Nothing in v0 needs it to.
