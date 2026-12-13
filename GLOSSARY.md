@@ -24,6 +24,18 @@ _Avoid_: Compressed page, bundled page, minified page
 A personal or team collection of components that **Authors** built in earlier sessions. Components are copied from it into a **Page**'s source rather than depended on.
 _Avoid_: Registry, marketplace, package
 
+**Task**:
+A prompt asking for a **Page**, or a change to one, paired with a hidden grader that decides whether the result passes.
+_Avoid_: Test case, benchmark item
+
+**Arm**:
+The toolchain configuration an **Author** works with in an evaluation, such as Solofold with or without a feature, or a baseline stack.
+_Avoid_: Variant, condition
+
+**Trial**:
+One **Author** session on one **Task** in one **Arm**, graded once at its end.
+_Avoid_: Run, attempt, first try
+
 **Companion**:
 The part of Solofold that gives the **Author** exactly the framework and **Library** knowledge its current task needs, at minimal token cost.
 _Avoid_: Docs, reference, assistant
