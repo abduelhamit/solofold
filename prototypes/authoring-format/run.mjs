@@ -1,5 +1,5 @@
 // PROTOTYPE runner: one isolated Author session per (model, arm, task, trial), then hidden grading.
-// usage: node run.mjs [--only model/arm/task/trial] [--concurrency 4] | --regrade <task>
+// usage: node run.mjs [--arms a,b] [--results file.jsonl] [--only model/arm/task/trial] [--concurrency 4] | --regrade <task>
 // Resumable: skips any run already in results/runs.jsonl.
 import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
@@ -10,15 +10,15 @@ import { parseArgs } from "node:util";
 
 const exec = promisify(execFile);
 const here = import.meta.dirname;
-const { values: args } = parseArgs({ options: { only: { type: "string" }, regrade: { type: "string" }, concurrency: { type: "string", default: "4" } } });
+const { values: args } = parseArgs({ options: { only: { type: "string" }, regrade: { type: "string" }, arms: { type: "string" }, results: { type: "string", default: "runs.jsonl" }, concurrency: { type: "string", default: "4" } } });
 
 const WORK = process.env.WORK_DIR; // outside the repo, so an Author can't see the graders or other arms
 if (!WORK) throw new Error("WORK_DIR is not set");
 const MODELS = ["claude-sonnet-5-5", "claude-haiku-5-5"];
-const ARMS = ["preact", "solid", "van", "vanilla"];
+const ARMS = args.arms?.split(",") ?? ["preact", "solid", "van", "vanilla"];
 const TASKS = ["todo", "table", "form"];
 const TRIALS = 5;
-const RESULTS = join(here, "results", "runs.jsonl");
+const RESULTS = join(here, "results", args.results);
 mkdirSync(join(here, "results"), { recursive: true });
 
 const done = new Set(existsSync(RESULTS) ? readFileSync(RESULTS, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l).id) : []);

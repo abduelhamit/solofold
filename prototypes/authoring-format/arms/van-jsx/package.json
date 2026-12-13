@@ -1,0 +1,13 @@
+{
+  "name": "page",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node gen-css-types.mjs && tsc --noEmit -p . && vite build" },
+  "dependencies": {"vanjs-core": "1.6.2"},
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vite-plugin-singlefile": "2.3.4",
+    "lightningcss": "1.33.0"
+  }
+}
