@@ -29,3 +29,10 @@ The Companion must teach VanJS's traps, which caused most of the measured misses
 - A `<select>`'s `value` set as a prop selects nothing: mark the `<option>` with `selected` instead.
 
 Solofold owns and maintains the JSX adapter and its element types.
+
+Solofold also owns VanJS's typings, swapped in for `vanjs-core`'s own through `paths` in Solofold's base tsconfig, so two traps become type errors:
+
+- `State<T>.val` is `DeepReadonly<T>` for both get and set, so `todos.val.push(x)` and `todos.val[0].done = true` fail to compile. The cost: passing a state value to an npm function typed `T[]` needs a copy.
+- A function child must return one `Node` or primitive, so returning `null` or an array fails to compile.
+
+A plain `.val` read that should have been a binding can't be caught by types, so the build warns on it instead. Module augmentation was rejected for the swap: TypeScript 5 and 6 report a duplicate identifier, and TypeScript 7 silently accepts it. Measured in [Diagnostic conventions: shape, wording and doc pointers of build and check output](https://github.com/abduelhamit/solofold/issues/18).
