@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@dusrel/image-avif": "^1.0.1",
+    "@stacksjs/ts-avif": "^0.1.7"
+  }
+}
