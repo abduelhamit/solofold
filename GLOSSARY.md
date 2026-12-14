@@ -12,6 +12,10 @@ _Avoid_: Developer, user
 The single self-contained HTML file Solofold produces, with all JS, CSS, images, data and other assets inside it.
 _Avoid_: App, site, bundle, output
 
+**Project**:
+The directory whose source builds one **Page**.
+_Avoid_: App, repo, workspace
+
 **Render mode**:
 How a **Page**'s UI reaches the reader: rendered at load (`client`), rendered once at build (`static`), or rendered at build and then taken over at load (`hydrate`).
 _Avoid_: SSR, SSG, rendering strategy
