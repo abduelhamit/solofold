@@ -1,0 +1,3 @@
+eslint + @typescript-eslint/parser + van rules: median 258 ms (min 251, max 408)
+oxlint + van JS plugin: median 100 ms (min 99, max 178)
+oxlint, built-in defaults only (no JS plugin): median 45 ms (min 42, max 49)

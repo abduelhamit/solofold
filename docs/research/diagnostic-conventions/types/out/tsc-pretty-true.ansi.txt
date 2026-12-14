@@ -1,0 +1,43 @@
+[96mcases/p-more.tsx[0m:[93m3[0m:[93m32[0m - [91merror[0m[90m TS2322: [0mType '(e: KeyboardEvent) => void' is not assignable to type 'Handler<HTMLButtonElement, MouseEvent>'.
+  Types of parameters 'e' and 'e' are incompatible.
+    Type 'MouseEvent & { currentTarget: HTMLButtonElement; }' is missing the following properties from type 'KeyboardEvent': charCode, code, isComposing, key, and 8 more.
+
+[7m3[0m export const H = () => <button onClick={(e: KeyboardEvent) => console.log(e.key)}>Go</button>;
+[7m [0m [91m                               ~~~~~~~[0m
+
+  [96m../jsx/jsx-runtime.ts[0m:[93m9[0m:[93m3[0m - The expected type comes from property 'onClick' which is declared here on type 'Props<HTMLButtonElement>'
+    [7m9[0m   onClick?: Handler<E, MouseEvent>;
+    [7m [0m [96m  ~~~~~~~[0m
+
+[96mcases/p-more.tsx[0m:[93m4[0m:[93m31[0m - [91merror[0m[90m TS2322: [0mType '{ valeu: State<string>; }' is not assignable to type 'Props<HTMLInputElement>'.
+  Property 'valeu' does not exist on type 'Props<HTMLInputElement>'. Did you mean 'value'?
+
+[7m4[0m export const T = () => <input valeu={s} />;
+[7m [0m [91m                              ~~~~~[0m
+
+[96mcases/p-more.tsx[0m:[93m5[0m:[93m27[0m - [91merror[0m[90m TS2322: [0mType '() => number' is not assignable to type 'Bindable<string> | undefined'.
+  Type '() => number' is not assignable to type '() => string'.
+    Type 'number' is not assignable to type 'string'.
+
+[7m5[0m export const X = () => <a href={() => 1}>x</a>;
+[7m [0m [91m                          ~~~~[0m
+
+[96mcases/p-prop.tsx[0m:[93m3[0m:[93m31[0m - [91merror[0m[90m TS2322: [0mType 'State<number>' is not assignable to type 'Bindable<string> | undefined'.
+  Type 'State<number>' is not assignable to type 'State<string>'.
+    Type 'number' is not assignable to type 'string'.
+
+[7m3[0m export const P = () => <input value={n} disabled="yes" />;
+[7m [0m [91m                              ~~~~~[0m
+
+[96mcases/p-prop.tsx[0m:[93m3[0m:[93m41[0m - [91merror[0m[90m TS2322: [0mType 'string' is not assignable to type 'Bindable<boolean> | undefined'.
+
+[7m3[0m export const P = () => <input value={n} disabled="yes" />;
+[7m [0m [91m                                        ~~~~~~~~[0m
+
+
+Found 5 errors in 2 files.
+
+Errors  Files
+     3  cases/p-more.tsx[90m:3[0m
+     2  cases/p-prop.tsx[90m:3[0m
+

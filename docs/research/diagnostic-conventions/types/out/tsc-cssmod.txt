@@ -1,0 +1,1 @@
+cssmod/A.tsx(2,42): error TS2551: Property 'titel' does not exist on type '{ readonly subtitle: string; readonly button: string; readonly title: string; readonly card: string; readonly buttonPrimary: string; readonly cardHeader: string; readonly cardBody: string; }'. Did you mean 'title'?

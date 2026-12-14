@@ -1,0 +1,12 @@
+cases/p-more.tsx(3,32): error TS2322: Type '(e: KeyboardEvent) => void' is not assignable to type 'Handler<HTMLButtonElement, MouseEvent>'.
+  Types of parameters 'e' and 'e' are incompatible.
+    Type 'MouseEvent & { currentTarget: HTMLButtonElement; }' is missing the following properties from type 'KeyboardEvent': charCode, code, isComposing, key, and 8 more.
+cases/p-more.tsx(4,31): error TS2322: Type '{ valeu: State<string>; }' is not assignable to type 'Props<HTMLInputElement>'.
+  Property 'valeu' does not exist on type 'Props<HTMLInputElement>'. Did you mean 'value'?
+cases/p-more.tsx(5,27): error TS2322: Type '() => number' is not assignable to type 'Bindable<string> | undefined'.
+  Type '() => number' is not assignable to type '() => string'.
+    Type 'number' is not assignable to type 'string'.
+cases/p-prop.tsx(3,31): error TS2322: Type 'State<number>' is not assignable to type 'Bindable<string> | undefined'.
+  Type 'State<number>' is not assignable to type 'State<string>'.
+    Type 'number' is not assignable to type 'string'.
+cases/p-prop.tsx(3,41): error TS2322: Type 'string' is not assignable to type 'Bindable<boolean> | undefined'.

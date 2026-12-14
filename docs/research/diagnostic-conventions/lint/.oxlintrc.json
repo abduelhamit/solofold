@@ -1,0 +1,6 @@
+{
+  "plugins": [],
+  "categories": { "correctness": "off" },
+  "jsPlugins": ["./van-plugin.mjs"],
+  "rules": { "van/no-static-val": "error", "van/no-val-mutation": "error" }
+}

@@ -1,0 +1,10 @@
+
+<lint>/src/C0.tsx
+   9:3   error  `todos0.val.push(t)` changes the value in place; VanJS compares by identity, so nothing re-renders. Assign a new value: `x.val = [...x.val, item]` or `{ ...x.val, key }`. see: node_modules/solofold/docs/reactivity.md#replace-dont-mutate   van/no-val-mutation
+  14:3   error  `todos0.val[0]!.done` changes the value in place; VanJS compares by identity, so nothing re-renders. Assign a new value: `x.val = [...x.val, item]` or `{ ...x.val, key }`. see: node_modules/solofold/docs/reactivity.md#replace-dont-mutate  van/no-val-mutation
+  22:12  error  `name0.val` is read once, so this never updates. Wrap it in a function: `{() => name0.val}`. see: node_modules/solofold/docs/reactivity.md#bindings                                                                                            van/no-static-val
+  23:11  error  `count0.val` is read once, so this never updates. Wrap it in a function: `{() => count0.val}`. see: node_modules/solofold/docs/reactivity.md#bindings                                                                                          van/no-static-val
+  24:21  error  `name0.val` is read once, so this never updates. Wrap it in a function: `{() => name0.val}`. see: node_modules/solofold/docs/reactivity.md#bindings                                                                                            van/no-static-val
+
+✖ 5 problems (5 errors, 0 warnings)
+

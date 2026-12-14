@@ -1,0 +1,6 @@
+.title {
+  color: red;
+}
+.card:hover:: {
+  color: blue;
+}

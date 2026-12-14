@@ -1,0 +1,11 @@
+{
+  "name": "lint-bench",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "@typescript-eslint/parser": "8.75.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "oxlint": "1.97.0"
+  }
+}

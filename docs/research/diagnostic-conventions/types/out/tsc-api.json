@@ -1,0 +1,122 @@
+[
+ {
+  "fileName": "<diag>/types/cases/p-more.tsx",
+  "pos": 86,
+  "end": 93,
+  "code": 2322,
+  "category": 1,
+  "text": "Type '(e: KeyboardEvent) => void' is not assignable to type 'Handler<HTMLButtonElement, MouseEvent>'.",
+  "messageChain": [
+   {
+    "fileName": "<diag>/types/cases/p-more.tsx",
+    "pos": 86,
+    "end": 93,
+    "code": 2328,
+    "category": 1,
+    "text": "Types of parameters 'e' and 'e' are incompatible.",
+    "messageChain": [
+     {
+      "fileName": "<diag>/types/cases/p-more.tsx",
+      "pos": 86,
+      "end": 93,
+      "code": 2740,
+      "category": 1,
+      "text": "Type 'MouseEvent & { currentTarget: HTMLButtonElement; }' is missing the following properties from type 'KeyboardEvent': charCode, code, isComposing, key, and 8 more."
+     }
+    ]
+   }
+  ],
+  "relatedInformation": [
+   {
+    "fileName": "<diag>/jsx/jsx-runtime.ts",
+    "pos": 471,
+    "end": 478,
+    "code": 6500,
+    "category": 3,
+    "text": "The expected type comes from property 'onClick' which is declared here on type 'Props<HTMLButtonElement>'"
+   }
+  ]
+ },
+ {
+  "fileName": "<diag>/types/cases/p-more.tsx",
+  "pos": 180,
+  "end": 185,
+  "code": 2322,
+  "category": 1,
+  "text": "Type '{ valeu: State<string>; }' is not assignable to type 'Props<HTMLInputElement>'.",
+  "messageChain": [
+   {
+    "fileName": "<diag>/types/cases/p-more.tsx",
+    "pos": 180,
+    "end": 185,
+    "code": 2551,
+    "category": 1,
+    "text": "Property 'valeu' does not exist on type 'Props<HTMLInputElement>'. Did you mean 'value'?"
+   }
+  ]
+ },
+ {
+  "fileName": "<diag>/types/cases/p-more.tsx",
+  "pos": 220,
+  "end": 224,
+  "code": 2322,
+  "category": 1,
+  "text": "Type '() => number' is not assignable to type 'Bindable<string> | undefined'.",
+  "messageChain": [
+   {
+    "fileName": "<diag>/types/cases/p-more.tsx",
+    "pos": 220,
+    "end": 224,
+    "code": 2322,
+    "category": 1,
+    "text": "Type '() => number' is not assignable to type '() => string'.",
+    "messageChain": [
+     {
+      "fileName": "<diag>/types/cases/p-more.tsx",
+      "pos": 220,
+      "end": 224,
+      "code": 2322,
+      "category": 1,
+      "text": "Type 'number' is not assignable to type 'string'."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "fileName": "<diag>/types/cases/p-prop.tsx",
+  "pos": 84,
+  "end": 89,
+  "code": 2322,
+  "category": 1,
+  "text": "Type 'State<number>' is not assignable to type 'Bindable<string> | undefined'.",
+  "messageChain": [
+   {
+    "fileName": "<diag>/types/cases/p-prop.tsx",
+    "pos": 84,
+    "end": 89,
+    "code": 2322,
+    "category": 1,
+    "text": "Type 'State<number>' is not assignable to type 'State<string>'.",
+    "messageChain": [
+     {
+      "fileName": "<diag>/types/cases/p-prop.tsx",
+      "pos": 84,
+      "end": 89,
+      "code": 2322,
+      "category": 1,
+      "text": "Type 'number' is not assignable to type 'string'."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "fileName": "<diag>/types/cases/p-prop.tsx",
+  "pos": 94,
+  "end": 102,
+  "code": 2322,
+  "category": 1,
+  "text": "Type 'string' is not assignable to type 'Bindable<boolean> | undefined'."
+ }
+]

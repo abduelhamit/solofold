@@ -1,0 +1,67 @@
+## vite build errors/css: top-level keys ["errors"], errors.length=1
+{
+ "fileName": "<diag>/errors/css/App.module.css",
+ "loc": {
+  "file": "<diag>/errors/css/App.module.css",
+  "line": 4,
+  "column": 14
+ },
+ "data": {
+  "ParserError": {
+   "type": "SelectorError",
+   "value": {
+    "type": "PseudoElementExpectedIdent"
+   }
+  }
+ },
+ "code": "PLUGIN_ERROR",
+ "plugin": "vite:css",
+ "hook": "transform",
+ "id": "<diag>/errors/css/App.module.css",
+ "name": "SyntaxError",
+ "message": "[lightningcss] Invalid token in pseudo element: WhiteSpace(\" \")"
+}
+## vite build errors/import: top-level keys ["errors"], errors.length=1
+{
+ "code": "UNRESOLVED_IMPORT",
+ "kind": "UNRESOLVED_IMPORT",
+ "message": "[UNRESOLVED_IMPORT] Could not resolve './helpers' in errors/import/main.tsx\n   ╭─[ errors/import/main.tsx:2:24 ]\n   │\n 2 │ import { helper } from \"./helpers\";\n   │                        ─────┬─────  \n   │                             ╰─────── Module not found.\n   │ \n   │ Help: 'errors/import/main.tsx' is imported by the following path:\n   │         - errors/import/main.tsx\n   │         - errors/import/index.html\n───╯\n",
+ "id": "<diag>/errors/import/main.tsx",
+ "frame": "1: import van from \"vanjs-core\";\n2: import { helper } from \"./helpers\";\n                          ^\n3: import confetti from \"canvas-confetti\";\n4: van.add(document.body, helper(), confetti);",
+ "exporter": "./helpers",
+ "loc": {
+  "line": 2,
+  "column": 23,
+  "file": "<diag>/errors/import/main.tsx"
+ },
+ "pos": 53,
+ "name": "Error"
+}
+## vite build errors/bare: top-level keys ["errors"], errors.length=1
+{
+ "name": "Error",
+ "message": "[vite]: Rolldown failed to resolve import \"canvas-confetti\" from \"<diag>/errors/bare/main.tsx\".\nThis is most likely unintended because it can break your application at runtime.\nIf you do want to externalize this module explicitly add it to\n`build.rolldownOptions.external`"
+}
+## lightningcss.transform direct
+{
+ "name": "SyntaxError",
+ "keys": [
+  "fileName",
+  "source",
+  "loc",
+  "data"
+ ],
+ "fileName": "App.module.css",
+ "source": ".title {\n  color: red;\n}\n.card:hover:: {\n  color: blue;\n}\n",
+ "loc": {
+  "line": 4,
+  "column": 15
+ },
+ "data": {
+  "type": "SelectorError",
+  "value": {
+   "type": "PseudoElementExpectedIdent"
+  }
+ },
+ "message": "Invalid token in pseudo element: WhiteSpace(\" \")"
+}

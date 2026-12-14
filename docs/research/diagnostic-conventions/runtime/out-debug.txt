@@ -1,0 +1,60 @@
+## a1 binding returns null first, then a node
+  html: <div></div>
+  thrown: -
+  console.error: -
+## a2 binding returns node, then null, then node
+  html: <div></div>
+  thrown: -
+  console.error: -
+## a3 binding returns an array
+  html: <ul></ul>
+  thrown: -
+  console.error: Only DOM Node, string, number, boolean, bigint, null, undefined are valid child of a DOM Element
+## a4 binding wrapped in an element, returns array via div
+  html: <ul><li>x</li><li>y</li><li>z</li></ul>
+  thrown: -
+  console.error: -
+## b in-place mutation items.val.push
+  html: <ul><li>x</li></ul>
+  thrown: -
+  console.error: -
+## c static read of .val as child
+  html: <p>1</p>
+  thrown: -
+  console.error: -
+## d1 state of a state
+  html: 
+  thrown: State couldn't have value to other state
+  console.error: -
+## d2 state holding a DOM node
+  html: 
+  thrown: DOM Node is not valid value for state
+  console.error: -
+## d3 State<object> passed as child
+  html: <p></p>
+  thrown: -
+  console.error: Only DOM Node, string, number, boolean, bigint, null, undefined are valid child of a DOM Element
+## d4 object as prop value
+  html: 
+  thrown: Invalid property value for style: Only string, number, boolean, bigint and null are valid prop value types
+  console.error: -
+## d5 string as onclick handler
+  html: 
+  thrown: Invalid property value for onclick: Only functions and null are allowed for onclick property
+  console.error: -
+## d6 object as child
+  html: 
+  thrown: Only DOM Node, string, number, boolean, bigint, null, undefined are valid child of a DOM Element
+  console.error: -
+## d7 adding an already connected node
+  html: <p>x</p>
+  thrown: You can't add a DOM Node that is already connected to document
+  console.error: -
+## d8 van.derive with non-function
+  html: 
+  thrown: Must pass-in a function to `van.derive`
+  console.error: -
+## d9 binding returns a connected node
+  html: <p>x</p><div></div>
+  thrown: -
+  console.error: If the result of complex binding function is not the same as previous one, it shouldn't be already connected to document

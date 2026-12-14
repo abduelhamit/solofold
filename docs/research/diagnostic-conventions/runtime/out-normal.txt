@@ -1,0 +1,60 @@
+## a1 binding returns null first, then a node
+  html: <div></div>
+  thrown: -
+  console.error: -
+## a2 binding returns node, then null, then node
+  html: <div></div>
+  thrown: -
+  console.error: -
+## a3 binding returns an array
+  html: <ul>&lt;li&gt;x&lt;/li&gt;,&lt;li&gt;y&lt;/li&gt;</ul>
+  thrown: -
+  console.error: -
+## a4 binding wrapped in an element, returns array via div
+  html: <ul><li>x</li><li>y</li><li>z</li></ul>
+  thrown: -
+  console.error: -
+## b in-place mutation items.val.push
+  html: <ul><li>x</li></ul>
+  thrown: -
+  console.error: -
+## c static read of .val as child
+  html: <p>1</p>
+  thrown: -
+  console.error: -
+## d1 state of a state
+  html: 
+  thrown: -
+  console.error: -
+## d2 state holding a DOM node
+  html: 
+  thrown: -
+  console.error: -
+## d3 State<object> passed as child
+  html: <p>[object Object]</p>
+  thrown: -
+  console.error: -
+## d4 object as prop value
+  html: <div style=""></div>
+  thrown: -
+  console.error: -
+## d5 string as onclick handler
+  html: <div></div>
+  thrown: -
+  console.error: -
+## d6 object as child
+  html: <p a="1">[object Object]</p>
+  thrown: -
+  console.error: -
+## d7 adding an already connected node
+  html: <div><p>x</p></div>
+  thrown: -
+  console.error: -
+## d8 van.derive with non-function
+  html: 
+  thrown: -
+  console.error: f is not a function
+## d9 binding returns a connected node
+  html: <div><p>x</p></div>
+  thrown: -
+  console.error: -

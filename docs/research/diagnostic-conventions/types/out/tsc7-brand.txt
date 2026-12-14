@@ -1,0 +1,12 @@
+cases/c-brand.tsx(4,28): error TS2322: Type 'number & { readonly [read]?: true | undefined; }' is not assignable to type 'Child'.
+  Type 'number & { readonly [read]?: true | undefined; }' is not assignable to type 'number & { readonly [read]?: undefined; }'.
+    Type 'number & { readonly [read]?: true | undefined; }' is not assignable to type '{ readonly [read]?: undefined; }'.
+      Types of property '[read]' are incompatible.
+        Type 'true | undefined' is not assignable to type 'undefined'.
+          Type 'true' is not assignable to type 'undefined'.
+cases/c-brand.tsx(7,47): error TS2322: Type 'number & { readonly [read]?: true | undefined; }' is not assignable to type 'string | Child'.
+  Type 'number & { readonly [read]?: true | undefined; }' is not assignable to type 'number & { readonly [read]?: undefined; }'.
+    Type 'number & { readonly [read]?: true | undefined; }' is not assignable to type '{ readonly [read]?: undefined; }'.
+      Types of property '[read]' are incompatible.
+        Type 'true | undefined' is not assignable to type 'undefined'.
+          Type 'true' is not assignable to type 'undefined'.

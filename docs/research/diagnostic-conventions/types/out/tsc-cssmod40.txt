@@ -1,0 +1,1 @@
+cssmod40/A.tsx(2,42): error TS2551: Property 'titel' does not exist on type '{ readonly title: string; readonly class0Name: string; readonly class1Name: string; readonly class2Name: string; readonly class3Name: string; readonly class4Name: string; readonly class5Name: string; ... 32 more ...; readonly class38Name: string; }'. Did you mean 'title'?

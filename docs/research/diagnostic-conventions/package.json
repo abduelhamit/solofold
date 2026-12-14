@@ -1,0 +1,20 @@
+{
+  "name": "diagnostic-conventions",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node gen-css-types.mjs && tsc --noEmit -p . && vite build"
+  },
+  "dependencies": {
+    "vanjs-core": "1.6.2"
+  },
+  "devDependencies": {
+    "happy-dom": "21.0.4",
+    "lightningcss": "1.33.0",
+    "ts5": "npm:typescript@5.9.3",
+    "ts6": "npm:typescript@6.0.3",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vite-plugin-singlefile": "2.3.4"
+  }
+}
