@@ -26,7 +26,7 @@ The Companion must teach VanJS's traps, which caused most of the measured misses
 - Plain reads and component bodies run once. Bind a `State`, or wrap the read in `() => …`.
 - A function child returns one node. Returning `null` removes the node for good.
 - Arrays and objects in state must be replaced, not mutated.
-- A `<select>`'s `value` set as a prop selects nothing: mark the `<option>` with `selected` instead.
+- A `<select>`'s `value` set as an attribute selects nothing. The adapter sets it as a property instead, so the Author never meets this trap ([Companion](https://github.com/abduelhamit/solofold/issues/14)).
 
 Solofold owns and maintains the JSX adapter and its element types.
 
