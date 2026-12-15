@@ -14,5 +14,6 @@ Any of these can come back as an eval Arm if the eval shows the Author missing d
 ## Consequences
 
 - The block is capped at 4 KB, because it loads on every turn.
-- Doc headings are a stable interface, since diagnostics link to them.
+- Doc headings must resolve within a version, because diagnostics link to them, but they may change between versions: the docs, the block and every pointer come from the same installed package ([ADR 0008](0008-one-package-with-exact-pinned-internals.md)).
+- The block's opening marker records the version that wrote it (`<!-- solofold 0.4.2 -->`). It is committed with the Project, so when `solofold build` rewrites a block written by another version, it can print one upgrade notice that points to the `CHANGELOG.md` entry of the first breaking version crossed.
 - Every code example in the docs is compiled and type-checked in CI, because two wrong reference examples each caused a failed Page in the Authoring format prototype.
