@@ -18,4 +18,4 @@ Flexibility comes from overriding tokens (themes), from the `class` and other pr
 
 - `solofold` is a reserved built-in Library name. `solofold add solofold/<Name>` ejects one component into `src/` for deep changes. From then on it is Author code in the `components` layer, and `outdated` tracks it against the installed package.
 - Design-system components follow the Library entry rules: one named export, a one-line TSDoc, no shared utility modules. They import each other through `solofold/ui/<Name>` subpaths, so ejecting copies exactly one component and nothing ships twice.
-- Every Page's source depends on the `solofold/ui` API, so a breaking change to a component's props breaks Pages and Library components on upgrade. How that's handled belongs with toolchain versioning.
+- Every Page's source depends on the `solofold/ui` API, so a change to a component's exports, props or variants is a breaking change under [ADR 0008](0008-one-package-with-exact-pinned-internals.md) and bumps the minor version. After an upgrade, tsc reports the break at its file and line in Page source and in copied Library components, and `solofold outdated` flags ejected components as stale.
