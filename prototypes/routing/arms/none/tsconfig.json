@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx", "jsxImportSource": "solofold",
+    "paths": { "solofold/jsx-runtime": ["./jsx/jsx-runtime.ts"], "solofold/jsx-dev-runtime": ["./jsx/jsx-runtime.ts"] },
+    
+    "types": ["vite/client"],
+    "strict": true,
+    "allowArbitraryExtensions": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["src", "jsx"]
+}
