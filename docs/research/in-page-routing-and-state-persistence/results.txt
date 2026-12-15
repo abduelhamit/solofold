@@ -1,0 +1,1167 @@
+{"frameOrder":["sandbox=\"allow-scripts\" srcdoc","sandbox=\"allow-scripts\" src","sandbox=\"allow-scripts allow-same-origin\" src","no sandbox, srcdoc"],"root":"/var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-fileurl-6t4Eiz"}
+{
+ "engine": "chromium",
+ "version": "156.0.8078.4",
+ "launchOptions": {},
+ "fileOrigin": {
+  "origin": "file://",
+  "selfOrigin": "null"
+ },
+ "fileProbe": {
+  "local": {
+   "prop": "object",
+   "getItem": "null",
+   "setItem": "ok"
+  },
+  "session": {
+   "prop": "object",
+   "getItem": "null",
+   "setItem": "ok"
+  }
+ },
+ "sameDirSameTab": {
+  "local": "from a/page.html",
+  "session": "from a/page.html"
+ },
+ "otherDirSameTab": {
+  "local": "from a/page.html",
+  "session": "from a/page.html"
+ },
+ "otherDirNewTab": {
+  "local": "from a/page.html",
+  "session": null
+ },
+ "sameFileNewTab": {
+  "local": "from a/page.html",
+  "session": null
+ },
+ "pushState": {
+  "hash only": "ok -> x",
+  "query only": "ok -> page.html?q=1",
+  "other file name": "throws SecurityError: Failed to execute 'pushState' on 'History': A history state object with URL 'file:///var/folders/zh/f0njq5tn3xzbn3s31yr2",
+  "same file name + hash": "ok -> y",
+  "absolute same URL + hash": "ok -> abs"
+ },
+ "pushStateFiresHashchange": [],
+ "hashAssign": [
+  "popstate #/x",
+  "hashchange #/x"
+ ],
+ "anchorClick": {
+  "events": [
+   "popstate #/clicked",
+   "hashchange #/clicked"
+  ],
+  "hash": "#/clicked"
+ },
+ "backAfterClick": {
+  "events": [
+   "popstate #/clicked",
+   "hashchange #/clicked",
+   "popstate ",
+   "hashchange "
+  ],
+  "hash": ""
+ },
+ "gotoHash": {
+  "firstInitialHash": "#/settings",
+  "secondGotoReloaded": false,
+  "secondGotoResponseNull": true,
+  "secondGotoMs": 2,
+  "afterSecond": {
+   "hash": "#/other",
+   "events": [
+    "popstate #/other",
+    "hashchange #/other"
+   ]
+  },
+  "sameHashAgainReloaded": false,
+  "sameHashAgainResponseNull": true,
+  "afterThird": [
+   "popstate #/other",
+   "hashchange #/other",
+   "popstate #/other"
+  ]
+ },
+ "framesOnFile": {
+  "sandbox=\"allow-scripts\" srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "throws SecurityError: Failed to execute 'pushState' on 'History': A history state object with URL 'file:///var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-fileurl-6t4Eiz/fra",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts\" src": {
+   "origin": "null",
+   "href": "file:///var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-fileurl-6t4Eiz/frames/child.html",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/y",
+   "hashchange": "none"
+  },
+  "sandbox=\"allow-scripts allow-same-origin\" src": {
+   "origin": "null",
+   "href": "file:///var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-fileurl-6t4Eiz/frames/child.html",
+   "local": {
+    "prop": "object",
+    "getItem": "\"from a/page.html\"",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "\"from a/page.html\"",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "no sandbox, srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "object",
+    "getItem": "\"from a/page.html\"",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "\"from a/page.html\"",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "throws SecurityError: Failed to execute 'pushState' on 'History': A history state object with URL 'file:///var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-fileurl-6t4Eiz/fra",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  }
+ },
+ "framesOnHttp": {
+  "sandbox=\"allow-scripts\" srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "throws SecurityError: Failed to execute 'pushState' on 'History': A history state object with URL 'http://localhost:53654/host.html#/x' cannot be created in a document with origin 'n",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts\" src": {
+   "origin": "null",
+   "href": "http://localhost:53654/child.html",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts allow-same-origin\" src": {
+   "origin": "http://localhost:53654",
+   "href": "http://localhost:53654/child.html",
+   "local": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "no sandbox, srcdoc": {
+   "origin": "http://localhost:53654",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "throws SecurityError: Failed to execute 'pushState' on 'History': A history state object with URL 'http://localhost:53654/host.html#/x' cannot be created in a document with origin 'h",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  }
+ }
+}
+{
+ "engine": "firefox",
+ "version": "157.0",
+ "launchOptions": {},
+ "fileOrigin": {
+  "origin": "null",
+  "selfOrigin": "null"
+ },
+ "fileProbe": {
+  "local": {
+   "prop": "object",
+   "getItem": "null",
+   "setItem": "ok"
+  },
+  "session": {
+   "prop": "object",
+   "getItem": "null",
+   "setItem": "ok"
+  }
+ },
+ "sameDirSameTab": {
+  "local": "from a/page.html",
+  "session": "from a/page.html"
+ },
+ "otherDirSameTab": {
+  "local": "from a/page.html",
+  "session": null
+ },
+ "otherDirNewTab": {
+  "local": "from a/page.html",
+  "session": null
+ },
+ "sameFileNewTab": {
+  "local": "from a/page.html",
+  "session": null
+ },
+ "pushState": {
+  "hash only": "ok -> x",
+  "query only": "ok -> page.html?q=1",
+  "other file name": "ok -> other.html",
+  "same file name + hash": "ok -> y",
+  "absolute same URL + hash": "ok -> abs"
+ },
+ "pushStateFiresHashchange": [],
+ "hashAssign": [
+  "popstate #/x",
+  "hashchange #/x"
+ ],
+ "anchorClick": {
+  "events": [
+   "popstate #/clicked",
+   "hashchange #/clicked"
+  ],
+  "hash": "#/clicked"
+ },
+ "backAfterClick": {
+  "events": [
+   "popstate #/clicked",
+   "hashchange #/clicked",
+   "popstate ",
+   "hashchange "
+  ],
+  "hash": ""
+ },
+ "gotoHash": {
+  "firstInitialHash": "#/settings",
+  "secondGotoReloaded": false,
+  "secondGotoResponseNull": true,
+  "secondGotoMs": 2,
+  "afterSecond": {
+   "hash": "#/other",
+   "events": [
+    "popstate #/other",
+    "hashchange #/other"
+   ]
+  },
+  "sameHashAgainReloaded": false,
+  "sameHashAgainResponseNull": true,
+  "afterThird": [
+   "popstate #/other",
+   "hashchange #/other"
+  ]
+ },
+ "framesOnFile": {
+  "sandbox=\"allow-scripts\" srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "throws SecurityError: The operation is insecure.",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts\" src": {
+   "origin": "null",
+   "href": "file:///var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-fileurl-6t4Eiz/frames/child.html",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "throws TypeError",
+   "hashchange": "none"
+  },
+  "sandbox=\"allow-scripts allow-same-origin\" src": {
+   "origin": "null",
+   "href": "file:///var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-fileurl-6t4Eiz/frames/child.html",
+   "local": {
+    "prop": "object",
+    "getItem": "\"from a/page.html\"",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "no sandbox, srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "object",
+    "getItem": "\"from a/page.html\"",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "throws SecurityError: The operation is insecure.",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  }
+ },
+ "framesOnHttp": {
+  "sandbox=\"allow-scripts\" srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "throws SecurityError: The operation is insecure.",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts\" src": {
+   "origin": "null",
+   "href": "http://localhost:53654/child.html",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts allow-same-origin\" src": {
+   "origin": "http://localhost:53654",
+   "href": "http://localhost:53654/child.html",
+   "local": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "no sandbox, srcdoc": {
+   "origin": "http://localhost:53654",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "throws SecurityError: The operation is insecure.",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  }
+ }
+}
+{
+ "engine": "webkit",
+ "version": "27.2",
+ "launchOptions": {},
+ "fileOrigin": {
+  "origin": "file://",
+  "selfOrigin": "null"
+ },
+ "fileProbe": {
+  "local": {
+   "prop": "object",
+   "getItem": "null",
+   "setItem": "ok"
+  },
+  "session": {
+   "prop": "object",
+   "getItem": "null",
+   "setItem": "ok"
+  }
+ },
+ "sameDirSameTab": {
+  "local": "from a/page.html",
+  "session": "from a/page.html"
+ },
+ "otherDirSameTab": {
+  "local": "from a/page.html",
+  "session": "from a/page.html"
+ },
+ "otherDirNewTab": {
+  "local": "from a/page.html",
+  "session": null
+ },
+ "sameFileNewTab": {
+  "local": "from a/page.html",
+  "session": null
+ },
+ "pushState": {
+  "hash only": "ok -> x",
+  "query only": "ok -> page.html?q=1",
+  "other file name": "throws SecurityError: Blocked attempt to use history.pushState() to change session history URL from file:///var/folders/zh/f0njq5tn3xzbn3s31yr",
+  "same file name + hash": "ok -> y",
+  "absolute same URL + hash": "ok -> abs"
+ },
+ "pushStateFiresHashchange": [],
+ "hashAssign": [
+  "popstate #/x",
+  "hashchange #/x"
+ ],
+ "anchorClick": {
+  "events": [
+   "popstate #/clicked",
+   "hashchange #/clicked"
+  ],
+  "hash": "#/clicked"
+ },
+ "backAfterClick": {
+  "events": [
+   "popstate #/clicked",
+   "hashchange #/clicked",
+   "popstate ",
+   "hashchange "
+  ],
+  "hash": ""
+ },
+ "gotoHash": {
+  "firstInitialHash": "#/settings",
+  "secondGotoReloaded": false,
+  "secondGotoResponseNull": true,
+  "secondGotoMs": 1,
+  "afterSecond": {
+   "hash": "#/other",
+   "events": [
+    "popstate #/other",
+    "hashchange #/other"
+   ]
+  },
+  "sameHashAgainReloaded": true,
+  "sameHashAgainResponseNull": false,
+  "afterThird": []
+ },
+ "framesOnFile": {
+  "sandbox=\"allow-scripts\" srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "throws SecurityError: Blocked attempt to use history.pushState() to change session history URL from about:srcdoc to file:///var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-f",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts\" src": {
+   "origin": "null",
+   "href": "file:///var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-fileurl-6t4Eiz/frames/child.html",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/y",
+   "hashchange": "none"
+  },
+  "sandbox=\"allow-scripts allow-same-origin\" src": {
+   "origin": "null",
+   "href": "file:///var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-fileurl-6t4Eiz/frames/child.html",
+   "local": {
+    "prop": "object",
+    "getItem": "\"from a/page.html\"",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "\"from a/page.html\"",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "no sandbox, srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "object",
+    "getItem": "\"from a/page.html\"",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "\"from a/page.html\"",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "throws SecurityError: Blocked attempt to use history.pushState() to change session history URL from about:srcdoc to file:///var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-f",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  }
+ },
+ "framesOnHttp": {
+  "sandbox=\"allow-scripts\" srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "throws SecurityError: Blocked attempt to use history.pushState() to change session history URL from about:srcdoc to http://localhost:53654/host.html#/x. Protocols, domains, ports, us",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts\" src": {
+   "origin": "null",
+   "href": "http://localhost:53654/child.html",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts allow-same-origin\" src": {
+   "origin": "http://localhost:53654",
+   "href": "http://localhost:53654/child.html",
+   "local": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "no sandbox, srcdoc": {
+   "origin": "http://localhost:53654",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "throws SecurityError: Blocked attempt to use history.pushState() to change session history URL from about:srcdoc to http://localhost:53654/host.html#/x. Protocols, domains, ports, us",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  }
+ }
+}
+{
+ "engine": "firefox",
+ "version": "157.0",
+ "launchOptions": {
+  "firefoxUserPrefs": {
+   "security.fileuri.strict_origin_policy": true
+  }
+ },
+ "fileOrigin": {
+  "origin": "null",
+  "selfOrigin": "null"
+ },
+ "fileProbe": {
+  "local": {
+   "prop": "object",
+   "getItem": "null",
+   "setItem": "ok"
+  },
+  "session": {
+   "prop": "object",
+   "getItem": "null",
+   "setItem": "ok"
+  }
+ },
+ "sameDirSameTab": {
+  "local": null,
+  "session": "from a/page.html"
+ },
+ "otherDirSameTab": {
+  "local": null,
+  "session": null
+ },
+ "otherDirNewTab": {
+  "local": null,
+  "session": null
+ },
+ "sameFileNewTab": {
+  "local": "from a/page.html",
+  "session": null
+ },
+ "pushState": {
+  "hash only": "ok -> x",
+  "query only": "ok -> page.html?q=1",
+  "other file name": "throws SecurityError: The operation is insecure.",
+  "same file name + hash": "ok -> y",
+  "absolute same URL + hash": "ok -> abs"
+ },
+ "pushStateFiresHashchange": [],
+ "hashAssign": [
+  "popstate #/x",
+  "hashchange #/x"
+ ],
+ "anchorClick": {
+  "events": [
+   "popstate #/clicked",
+   "hashchange #/clicked"
+  ],
+  "hash": "#/clicked"
+ },
+ "backAfterClick": {
+  "events": [
+   "popstate #/clicked",
+   "hashchange #/clicked",
+   "popstate ",
+   "hashchange "
+  ],
+  "hash": ""
+ },
+ "gotoHash": {
+  "firstInitialHash": "#/settings",
+  "secondGotoReloaded": false,
+  "secondGotoResponseNull": true,
+  "secondGotoMs": 2,
+  "afterSecond": {
+   "hash": "#/other",
+   "events": [
+    "popstate #/other",
+    "hashchange #/other"
+   ]
+  },
+  "sameHashAgainReloaded": false,
+  "sameHashAgainResponseNull": true,
+  "afterThird": [
+   "popstate #/other",
+   "hashchange #/other"
+  ]
+ },
+ "framesOnFile": {
+  "sandbox=\"allow-scripts\" srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "throws SecurityError: The operation is insecure.",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts\" src": {
+   "origin": "null",
+   "href": "file:///var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-fileurl-6t4Eiz/frames/child.html",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "throws TypeError",
+   "hashchange": "none"
+  },
+  "sandbox=\"allow-scripts allow-same-origin\" src": {
+   "origin": "null",
+   "href": "file:///var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-fileurl-6t4Eiz/frames/child.html",
+   "local": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "no sandbox, srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "throws SecurityError: The operation is insecure.",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  }
+ },
+ "framesOnHttp": {
+  "sandbox=\"allow-scripts\" srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "throws SecurityError: The operation is insecure.",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts\" src": {
+   "origin": "null",
+   "href": "http://localhost:53654/child.html",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts allow-same-origin\" src": {
+   "origin": "http://localhost:53654",
+   "href": "http://localhost:53654/child.html",
+   "local": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "no sandbox, srcdoc": {
+   "origin": "http://localhost:53654",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "throws SecurityError: The operation is insecure.",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  }
+ }
+}
+{
+ "engine": "firefox",
+ "version": "157.0",
+ "launchOptions": {
+  "firefoxUserPrefs": {
+   "security.fileuri.strict_origin_policy": false
+  }
+ },
+ "fileOrigin": {
+  "origin": "null",
+  "selfOrigin": "null"
+ },
+ "fileProbe": {
+  "local": {
+   "prop": "object",
+   "getItem": "null",
+   "setItem": "ok"
+  },
+  "session": {
+   "prop": "object",
+   "getItem": "null",
+   "setItem": "ok"
+  }
+ },
+ "sameDirSameTab": {
+  "local": "from a/page.html",
+  "session": "from a/page.html"
+ },
+ "otherDirSameTab": {
+  "local": "from a/page.html",
+  "session": null
+ },
+ "otherDirNewTab": {
+  "local": "from a/page.html",
+  "session": null
+ },
+ "sameFileNewTab": {
+  "local": "from a/page.html",
+  "session": null
+ },
+ "pushState": {
+  "hash only": "ok -> x",
+  "query only": "ok -> page.html?q=1",
+  "other file name": "ok -> other.html",
+  "same file name + hash": "ok -> y",
+  "absolute same URL + hash": "ok -> abs"
+ },
+ "pushStateFiresHashchange": [],
+ "hashAssign": [
+  "popstate #/x",
+  "hashchange #/x"
+ ],
+ "anchorClick": {
+  "events": [
+   "popstate #/clicked",
+   "hashchange #/clicked"
+  ],
+  "hash": "#/clicked"
+ },
+ "backAfterClick": {
+  "events": [
+   "popstate #/clicked",
+   "hashchange #/clicked",
+   "popstate ",
+   "hashchange "
+  ],
+  "hash": ""
+ },
+ "gotoHash": {
+  "firstInitialHash": "#/settings",
+  "secondGotoReloaded": false,
+  "secondGotoResponseNull": true,
+  "secondGotoMs": 1,
+  "afterSecond": {
+   "hash": "#/other",
+   "events": [
+    "popstate #/other",
+    "hashchange #/other"
+   ]
+  },
+  "sameHashAgainReloaded": false,
+  "sameHashAgainResponseNull": true,
+  "afterThird": [
+   "popstate #/other",
+   "hashchange #/other"
+  ]
+ },
+ "framesOnFile": {
+  "sandbox=\"allow-scripts\" srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "throws SecurityError: The operation is insecure.",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts\" src": {
+   "origin": "null",
+   "href": "file:///var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-fileurl-6t4Eiz/frames/child.html",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "throws TypeError",
+   "hashchange": "none"
+  },
+  "sandbox=\"allow-scripts allow-same-origin\" src": {
+   "origin": "null",
+   "href": "file:///var/folders/zh/f0njq5tn3xzbn3s31yr29rxm0000gn/T/solofold-fileurl-6t4Eiz/frames/child.html",
+   "local": {
+    "prop": "object",
+    "getItem": "\"from a/page.html\"",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "no sandbox, srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "object",
+    "getItem": "\"from a/page.html\"",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "throws SecurityError: The operation is insecure.",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  }
+ },
+ "framesOnHttp": {
+  "sandbox=\"allow-scripts\" srcdoc": {
+   "origin": "null",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "throws SecurityError: The operation is insecure.",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts\" src": {
+   "origin": "null",
+   "href": "http://localhost:53654/child.html",
+   "local": {
+    "prop": "throws SecurityError"
+   },
+   "session": {
+    "prop": "throws SecurityError"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "throws SecurityError",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "sandbox=\"allow-scripts allow-same-origin\" src": {
+   "origin": "http://localhost:53654",
+   "href": "http://localhost:53654/child.html",
+   "local": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "ok #/x",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  },
+  "no sandbox, srcdoc": {
+   "origin": "http://localhost:53654",
+   "href": "about:srcdoc",
+   "local": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "session": {
+    "prop": "object",
+    "getItem": "null",
+    "setItem": "ok"
+   },
+   "inWindow": true,
+   "typeofLocalStorage": "object",
+   "pushHash": "throws SecurityError: The operation is insecure.",
+   "pushAbsHash": "ok #/y",
+   "hashAssign": "ok #/z",
+   "hashchange": "#/z"
+  }
+ }
+}
