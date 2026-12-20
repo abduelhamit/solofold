@@ -82,7 +82,7 @@ Both are gitignored and never edited.
 - A git Library is cloned into `~/.cache/solofold/libraries/`, keyed by URL, so Libraries with the same name never share a clone.
 - A local-path Library is read in place.
 - `library sync` pulls every git Library. `add` clones a Library the first time it's needed.
-- `build` never touches the network. It regenerates the index from what's on disk.
+- `build` never fetches a Library. It regenerates the index from what's on disk.
 
 ### Discovery
 
@@ -94,7 +94,7 @@ Both are gitignored and never edited.
 ### Copy-in: `add`
 
 - **Component:** copies the entry to `src/components/<Name>/`, along with every Library entry it imports, directly or indirectly.
-- **Theme:** copies it to `src/themes/<Name>.css`. There it's an ordinary Author stylesheet in the `page` layer ([styling.md](styling.md)).
+- **Theme:** copies it to `src/themes/<Name>.css`. There it's an ordinary Author stylesheet in the `page` layer ([build.md](build.md#css)).
 - **Eject:** `add solofold/<Name>` copies exactly one design-system component to `src/components/<Name>/`. Design-system components import each other through `solofold/ui/<Name>` subpaths, so nothing else is copied and nothing ships twice.
 - **npm dependencies:** installed when missing, with the Project's package manager ([scaffolding.md](scaffolding.md)).
 - **Existing targets:**
@@ -108,7 +108,7 @@ Both are gitignored and never edited.
   - Theme: `/* from <lib>:themes/<Name>#<hash> */`. Minification strips it, so it costs 0 bytes.
 
   The hash is a short content hash of the entry's files, covering their relative paths and bytes, excluding the header line. It doesn't depend on git, so it works for every Library.
-- **Ownership:** from then on the copy is Page source. The Author edits it freely. The build treats it like any Author file, putting a component's CSS in the `components` layer ([styling.md](styling.md)).
+- **Ownership:** from then on the copy is Page source. The Author edits it freely. The build treats it like any Author file, putting a component's CSS in the `components` layer ([build.md](build.md#css)).
 
 ### Staleness: `outdated`
 

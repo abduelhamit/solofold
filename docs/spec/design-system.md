@@ -20,7 +20,7 @@ The exports, props, variant names and token names are part of the semver contrac
 
 ### Delivery
 
-- **Source, not prebuilt:** the package ships each component as TSX and `.module.css` in the `components/<Name>/` layout of a Library entry ([library.md](library.md)). Each Page's build compiles them like Author code, so tree-shaking, per-class CSS shaking, the token purge and lowering for the Page's target all apply ([styling.md](styling.md)).
+- **Source, not prebuilt:** the package ships each component as TSX and `.module.css` in the `components/<Name>/` layout of a Library entry ([library.md](library.md)). Each Page's build compiles them like Author code, so tree-shaking, per-class CSS shaking, the token purge and lowering for the Page's target all apply ([build.md](build.md#css)).
 - **Layer:** CSS resolved from inside `solofold/ui` goes in the `ds` layer, below `vendor`, `components` and `page` ([build.md](build.md#css)). Author styles always beat the design system's.
 - **Entry rules:** each component follows the Library entry rules: one named export, a one-line TSDoc and no shared utility modules. Components import each other only through `solofold/ui/<Name>` subpaths, so ejecting copies exactly one component and nothing ships twice.
 - **Typings:** `solofold/ui` compiles under Solofold's VanJS typings ([diagnostics.md](diagnostics.md#vanjs-trap-detectors)).
@@ -52,7 +52,7 @@ Tokens live in the `tokens` layer as custom properties on `:root`. Their names a
 
 - There is no raw color palette.
 - Breakpoints aren't tokens, because custom properties don't work in media queries.
-- Unreferenced tokens cost 0 bytes through the token purge ([styling.md](styling.md#unused-styles-cost-0-bytes)).
+- Unreferenced tokens cost 0 bytes through the token purge ([build.md](build.md#css)).
 
 ### Components
 

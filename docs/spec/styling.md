@@ -9,7 +9,7 @@ How a Page is styled: plain CSS, scoped through typed CSS Modules and compiled b
 - **`*.module.css`:** a component's styles, imported as `import s from "./Card.module.css"` and used as `class={s.title}`.
 - **Other `.css` files:** global styles such as Page-wide rules and token overrides, imported for their side effects (`import "./theme.css"`).
 - **`.solofold/types/`:** a generated `.d.ts` per CSS Module, with one export per class. It's gitignored, and Solofold's base tsconfig puts it on `rootDirs` ([build.md](build.md)).
-- **Layer order:** `reset, tokens, ds, vendor, components, page` ([build.md](build.md#css)).
+- **Layer order:** fixed by the build, which also assigns each CSS file its layer ([build.md](build.md#css)).
 
 ## Behavior
 

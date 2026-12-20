@@ -68,7 +68,7 @@ Every area file has these sections, in this order:
 
 | Milestone | Scope |
 |---|---|
-| **M1** walking skeleton | Packaging, `create-solofold`, `build` for `client` Pages without packing or assets, `check` (errors and axe), the diagnostics shape, the `AGENTS.md` block |
+| **M1** walking skeleton | Packaging, `create-solofold`, `build` for `client` Pages without packing or asset conversion (assets are inlined as they are), `check` (errors and axe), the diagnostics shape, the `AGENTS.md` block |
 | **M2** eval harness | Both baselines, dev and held-out split. It comes this early so that the "earns its place" rule can gate later features. |
 | **M3** | The rest of check, assets, styling tree-shaking |
 | **M4** | Design system |
@@ -147,6 +147,20 @@ Don't build it, and don't add extension points for it.
 Loading the Page in a sandboxed iframe, where reading `localStorage` throws.
 **Why:** check never does this. The `persistence.md` doc covers it with `try`/`catch`.
 **Revisit when:** Pages break when embedded.
+Don't build it, and don't add extension points for it.
+
+#### Node DOM shim for prerender
+
+Prerendering in linkedom, happy-dom or jsdom instead of chrome-headless-shell.
+**Why:** a shim needs no 200 MB binary, but anything it lacks, such as `matchMedia`, `localStorage` or layout, breaks with errors that don't match the browser's ([ADR 0004](../adr/0004-prerender-in-headless-chromium.md)).
+**Revisit when:** build time or the binary's size becomes a problem.
+Don't build it, and don't add extension points for it.
+
+#### Import-attribute asset types
+
+Typing asset queries through TypeScript 7.1's import-attribute modules instead of one generated declaration per query.
+**Why:** TypeScript 7.1 isn't stable, and Vite drops import attributes today.
+**Revisit when:** TypeScript 7.1 is stable and Vite keeps import attributes.
 Don't build it, and don't add extension points for it.
 
 ### Out of scope

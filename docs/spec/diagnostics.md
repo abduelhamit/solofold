@@ -8,7 +8,7 @@ Every Solofold command prints the same compiler-style diagnostics under Markdown
 
 - **Stdout:** all output, crashes excepted. It starts with the verdict line.
 - **Stderr:** only crashes (exit 2).
-- **`.solofold/<command>/report.md`:** the full report, written by every command.
+- **`.solofold/<command>/report.md`:** the full report, written by every command. A multi-word command joins its words with `-`, so `library sync` writes `.solofold/library-sync/report.md`, clear of the Library index in `.solofold/library/`.
 - **Code-to-anchor table:** shipped in the `solofold` package. It maps each code (plus a message pattern, for third-party codes) to a `fix:` template and a doc anchor.
 - **VanJS typings:** shipped in the `solofold` package and swapped in for `vanjs-core`'s own through `paths` in Solofold's base tsconfig.
 
@@ -76,7 +76,7 @@ The list is flat, with no grouping by file.
 ### Output
 
 - **Verdict line, always, on success too:** `<command>: OK|FAIL <n> errors, <m> warnings`.
-- **Markdown section headings** (`## Errors`, `## Warnings`, `## Smoke`, `## Files`, …). Severity stays on each line, so a line grepped from the report stands alone. Solofold-owned text puts code in backticks.
+- **Markdown section headings** (`## Errors`, `## Warnings`, `## Network`, `## Files`, …). Severity stays on each line, so a line grepped from the report stands alone. Solofold-owned text puts code in backticks.
 - **Crashes** go to stderr. Check's crash line: `check: CRASH <reason>. The Page was not tested. Rerun <check command>; if it crashes again, stop and report this output.`
 - **No ANSI color, spinners or progress lines,** even on a TTY.
 - **Full report:** every command writes `.solofold/<command>/report.md`. Stdout names it only when something was cut.
@@ -150,7 +150,7 @@ Solofold's CI enforces:
 - **DIAG-19 (M3)** A smoke error is located as `page <role> "<name>" (<selector>) after click <role> "<name>"`. A finding on a route is located as `page #/<route> <role> "<name>"`.
 - **DIAG-20 (M3)** An invalid asset query parameter is located at the import specifier in the importing file.
 - **DIAG-21 (M5)** A prerender runtime error is located at its source file and line. A prerender that never settles names the pending request URL or timer. A `hydrate` snapshot mismatch is located at `page` and names the diff file.
-- **DIAG-22 (M6)** `add`, `outdated` and `contribute` print the verdict line and the same shape, locating findings at the copy's path or the Library reference.
+- **DIAG-22 (M6)** `add`, `outdated` and `contribute` print the verdict line and the same shape, locating findings at the copy's path or the Library reference. `library sync` writes its report to `.solofold/library-sync/report.md`.
 
 ## Known limits
 
