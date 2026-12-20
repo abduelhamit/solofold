@@ -5,12 +5,13 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { chromium } from "playwright-core";
+import { chromium, type Browser, type BrowserContext } from "playwright-core";
 
-const pkg = fileURLToPath(new URL("..", import.meta.url));
+// Tests run compiled, from dist/test/.
+const pkg = fileURLToPath(new URL("../..", import.meta.url));
 
 /** Copies a fixture Project to a temp dir, applies `files` over it, and links `solofold` like an install would. */
-async function project(fixture, files = {}) {
+async function project(fixture: string, files: Record<string, string> = {}) {
   const dir = await mkdtemp(join(tmpdir(), "solofold-"));
   await cp(join(pkg, "test/fixtures", fixture), dir, { recursive: true });
   for (const [path, text] of Object.entries(files)) {
@@ -22,15 +23,15 @@ async function project(fixture, files = {}) {
   return dir;
 }
 
-function build(dir) {
-  return spawnSync(process.execPath, [join(pkg, "bin/solofold.js"), "build"], { cwd: dir, encoding: "utf8" });
+function build(dir: string) {
+  return spawnSync(process.execPath, [join(pkg, "dist/src/cli.js"), "build"], { cwd: dir, encoding: "utf8" });
 }
 
-let browser;
+let browser: Browser;
 before(async () => (browser = await chromium.launch()));
 after(() => browser?.close());
 
-async function load(dir, context = browser) {
+async function load(dir: string, context: Browser | BrowserContext = browser) {
   const page = await context.newPage();
   await page.goto(pathToFileURL(join(dir, "dist/page.html")).href);
   return page;
@@ -98,7 +99,7 @@ test("AUTH-2: without `render`, the Page ships an empty mount point that is fill
   build(dir);
   const noJs = await browser.newContext({ javaScriptEnabled: false });
   const page = await load(dir, noJs);
-  assert.equal(await page.locator("body").evaluate((body) => body.textContent.trim()), "");
+  assert.equal(await page.locator("body").evaluate((body) => body.textContent?.trim()), "");
   assert.equal(await page.locator("body > * > main > h1").count(), 0);
   await noJs.close();
 
