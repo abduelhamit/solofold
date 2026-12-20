@@ -158,9 +158,9 @@ Don't build it, and don't add extension points for it.
 
 #### Import-attribute asset types
 
-Typing asset queries through TypeScript 7.1's import-attribute modules instead of one generated declaration per query.
-**Why:** TypeScript 7.1 isn't stable, and Vite drops import attributes today.
-**Revisit when:** TypeScript 7.1 is stable and Vite keeps import attributes.
+Writing asset queries as import attributes (`import src from "./a.jpg" with { w: "800" }`), typed by a fixed set of declarations instead of one generated declaration per query.
+**Why:** TypeScript 7.1, stable since 2026-12-17, can type them: `` declare module "*" with { w: `${number}` } `` covers every width and rejects `w: "wide"`. But Vite drops import attributes from project source before any plugin sees them ([vitejs/vite#14674](https://github.com/vitejs/vite/issues/14674)). Asset query parameters are in the semver contract ([packaging.md](packaging.md)), so the switch is a breaking minor.
+**Revisit when:** Vite keeps import attributes through its asset pipeline ([vitejs/vite#24475](https://github.com/vitejs/vite/issues/24475)).
 Don't build it, and don't add extension points for it.
 
 ### Out of scope
