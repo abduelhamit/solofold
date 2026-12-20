@@ -10,7 +10,7 @@ Unused styles cost 0 bytes at three levels:
 
 - A CSS file ships only if the tree-shaken JS imports it.
 - Module classes that nothing references are dropped. Any dynamic access to a module keeps all of its classes.
-- Custom properties that no `var()` references are dropped.
+- Custom properties whose name appears neither in a `var()` nor anywhere in the output JS are dropped. Counting any mention in JS keeps tokens read through `getPropertyValue` or set in inline styles.
 
 Global CSS is never purged, because guessing which classes are used is unsafe.
 
