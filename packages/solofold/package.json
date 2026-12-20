@@ -1,0 +1,24 @@
+{
+  "name": "solofold",
+  "version": "0.0.0",
+  "type": "module",
+  "bin": {
+    "solofold": "./bin/solofold.js"
+  },
+  "exports": {
+    "./jsx-runtime": "./jsx-runtime.js"
+  },
+  "engines": {
+    "node": "^22.12.0 || ^24.11.0 || >=26.13.0"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.js'"
+  },
+  "dependencies": {
+    "vanjs-core": "1.6.2",
+    "vite": "8.4.4"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
