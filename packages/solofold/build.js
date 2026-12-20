@@ -27,6 +27,7 @@ export async function build(root) {
   await writeFile(join(root, "dist/page.html"), page);
 
   const bytes = Buffer.from(page);
+  // shortcut: no failure path, so the verdict is always OK, tickets "Type errors fail the build" and "Report order…" add it.
   return [
     "build: OK 0 errors, 0 warnings",
     "",
@@ -58,12 +59,12 @@ function inline(output) {
   const files = new Map(output.map((file) => [`/${file.fileName}`, file.type === "chunk" ? file.code : String(file.source)]));
   const html = files.get("/index.html");
   // `<\/` reads as `</` inside JS and CSS strings, but no longer ends the element.
-  const escape = (text, tag) => text.replace(new RegExp(`</(${tag})`, "gi"), "<\\/$1");
+  const escapeEndTag = (text, tag) => text.replace(new RegExp(`</(${tag})`, "gi"), "<\\/$1");
   return html
     .replace(/<script type="module" crossorigin src="([^"]+)"><\/script>/g, (tag, src) =>
-      files.has(src) ? `<script type="module">${escape(files.get(src), "script")}</script>` : tag,
+      files.has(src) ? `<script type="module">${escapeEndTag(files.get(src), "script")}</script>` : tag,
     )
     .replace(/<link rel="stylesheet" crossorigin href="([^"]+)">/g, (tag, href) =>
-      files.has(href) ? `<style>${escape(files.get(href), "style")}</style>` : tag,
+      files.has(href) ? `<style>${escapeEndTag(files.get(href), "style")}</style>` : tag,
     );
 }

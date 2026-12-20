@@ -23,19 +23,15 @@ async function project(fixture, files = {}) {
 }
 
 function build(dir) {
-  const { status, stdout, stderr } = spawnSync(process.execPath, [join(pkg, "bin/solofold.js"), "build"], {
-    cwd: dir,
-    encoding: "utf8",
-  });
-  return { status, stdout, stderr };
+  return spawnSync(process.execPath, [join(pkg, "bin/solofold.js"), "build"], { cwd: dir, encoding: "utf8" });
 }
 
 let browser;
 before(async () => (browser = await chromium.launch()));
 after(() => browser?.close());
 
-async function load(dir) {
-  const page = await browser.newPage();
+async function load(dir, context = browser) {
+  const page = await context.newPage();
   await page.goto(pathToFileURL(join(dir, "dist/page.html")).href);
   return page;
 }
@@ -101,8 +97,7 @@ test("AUTH-2: without `render`, the Page ships an empty mount point that is fill
   const dir = await project("starter");
   build(dir);
   const noJs = await browser.newContext({ javaScriptEnabled: false });
-  const page = await noJs.newPage();
-  await page.goto(pathToFileURL(join(dir, "dist/page.html")).href);
+  const page = await load(dir, noJs);
   assert.equal(await page.locator("body").evaluate((body) => body.textContent.trim()), "");
   assert.equal(await page.locator("body > * > main > h1").count(), 0);
   await noJs.close();
@@ -111,12 +106,12 @@ test("AUTH-2: without `render`, the Page ships an empty mount point that is fill
 });
 
 // A property name VanJS's minified state objects keep.
-const VANJS = "_bindings";
+const VANJS_MARKER = "_bindings";
 
 test("AUTH-10: a Page built with document.createElement, without JSX or vanjs-core, ships no VanJS", async () => {
   const starter = await project("starter");
   build(starter);
-  assert.match(await readFile(join(starter, "dist/page.html"), "utf8"), new RegExp(VANJS));
+  assert.match(await readFile(join(starter, "dist/page.html"), "utf8"), new RegExp(VANJS_MARKER));
 
   const dir = await project("starter", {
     "src/page.tsx": `export default () => {
@@ -127,6 +122,17 @@ test("AUTH-10: a Page built with document.createElement, without JSX or vanjs-co
 `,
   });
   assert.equal(build(dir).status, 0);
-  assert.doesNotMatch(await readFile(join(dir, "dist/page.html"), "utf8"), new RegExp(VANJS));
+  assert.doesNotMatch(await readFile(join(dir, "dist/page.html"), "utf8"), new RegExp(VANJS_MARKER));
   assert.equal(await (await load(dir)).locator("h1").textContent(), "Raw DOM");
+});
+
+test("BUILD-1: inlined script and styles that contain their own end tags don't end the element", async () => {
+  const dir = await project("starter", {
+    "src/page.css": `h1::after { content: "</style>"; }\n`,
+    "src/page.tsx": `import "./page.css";\nexport default () => <main><h1>{"</script>"}</h1></main>;\n`,
+  });
+  assert.equal(build(dir).status, 0);
+  const page = await load(dir);
+  assert.equal(await page.locator("h1").textContent(), "</script>");
+  assert.equal(await page.locator("h1").evaluate((h1) => getComputedStyle(h1, "::after").content), `"</style>"`);
 });

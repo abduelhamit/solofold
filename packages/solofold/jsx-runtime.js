@@ -1,4 +1,4 @@
-// Just enough for intrinsic elements and function components; ticket "JSX adapter" completes it.
+// shortcut: intrinsic elements and function components only, ticket "JSX adapter" completes it.
 import van from "vanjs-core";
 
 export function jsx(type, props) {
