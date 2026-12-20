@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    // Node 22, the oldest supported line, runs everything ES2024 has.
+    "target": "es2024",
+    "lib": ["es2024", "dom"],
+    "module": "nodenext",
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "rootDir": ".",
+    "outDir": "dist"
+  },
+  "include": ["src", "test/*.ts"]
+}

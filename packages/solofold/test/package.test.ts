@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-const read = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
+// Tests run compiled, from dist/test/.
+const read = (file: string) => readFile(new URL(`../../${file}`, import.meta.url), "utf8");
 const manifest = JSON.parse(await read("package.json"));
 
 test("PKG-2: every dependency has an exact version", () => {
-  for (const [name, version] of Object.entries({ ...manifest.dependencies, ...manifest.devDependencies })) {
+  for (const [name, version] of Object.entries<string>({ ...manifest.dependencies, ...manifest.devDependencies })) {
     assert.match(version, /^\d+\.\d+\.\d+$/, name);
   }
 });
@@ -16,8 +17,8 @@ test("PKG-4: engines covers the floor of each supported Node line", () => {
 });
 
 // shortcut: only the 0.x rule (every minor is breaking), update when 1.0 defines what a breaking version is.
-const isBreaking = (version) => /^0\.[1-9]\d*\.0$/.test(version);
-const hasHeading = (changelog, version) => changelog.split("\n").includes(`## ${version}`);
+const isBreaking = (version: string) => /^0\.[1-9]\d*\.0$/.test(version);
+const hasHeading = (changelog: string, version: string) => changelog.split("\n").includes(`## ${version}`);
 
 test("PKG-6: a breaking minor needs its CHANGELOG.md heading", async () => {
   assert.ok(!isBreaking(manifest.version) || hasHeading(await read("CHANGELOG.md"), manifest.version), `CHANGELOG.md has no "## ${manifest.version}" heading`);

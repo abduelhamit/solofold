@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { build } from "../build.js";
+import { build } from "./build.js";
 
 if (process.argv[2] !== "build") {
   console.log("usage: solofold build");
