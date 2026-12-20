@@ -82,7 +82,7 @@ The same run also refreshes the managed `AGENTS.md` block ([companion.md](compan
 
 [ADR 0004](../adr/0004-prerender-in-headless-chromium.md) gives the reasons.
 
-- **Browser:** chrome-headless-shell, the same binary that check uses. Prerender first runs the shared ensure-browser step: if the browser is missing from Playwright's shared cache, it downloads it there and prints one line. A `client` build never launches or downloads a browser.
+- **Browser:** chrome-headless-shell, the same binary that check uses. Prerender first runs the shared [ensure-browser step](check.md#ensure-browser-step). A `client` build never launches or downloads a browser.
 - **Input:** the built `client` Page, loaded without a hash. A `hydrate` Page with several views prerenders its default view.
 - **Determinism:** the browser context pins the time zone, the locale and the clock to fixed values. Storage starts empty.
 - **Snapshot:** after `load`, once the DOM has gone 100 ms without changing, capped at 5 s. At the cap, the snapshot is taken as it stands. The build serializes the mount point. Network requests are not awaited.
@@ -160,7 +160,7 @@ The asset codes `sf/asset-query` and `sf/font-ranges` are listed in [assets.md](
   - is blank without JS (a `client` Page is anyway);
   - breaks under comment-stripping sanitizers and Trusted Types;
   - costs about 8–15 ms of decoding per MB on desktop.
-- **Prerender** needs chrome-headless-shell, about 200 MB, on the build machine. A Node DOM shim is the fallback if that becomes a problem.
+- **Prerender** needs chrome-headless-shell, about 200 MB, on the build machine ([Node DOM shim for prerender](README.md#node-dom-shim-for-prerender) is not in v0).
 - **A `hydrate` Page** shows its default view until load on a deep link, and persisted values only after load, because prerender runs without a hash and with empty storage.
 - **Runtime-injected layers:** CSS that an npm package injects at runtime in its own `@layer` is declared after the build's layer order, so it outranks Author rules in every layer. Only unlayered Author CSS still beats it. This follows from cascade rules and wasn't tested in a real Page.
 - **No bundler plugins:** an Author who needs a Vite plugin can't add one in v0.

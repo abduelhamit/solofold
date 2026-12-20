@@ -114,7 +114,7 @@ Check's warnings for oversized images and remote assets are listed in [check.md]
 
 ## Acceptance criteria
 
-- **ASSET-1 (M3)** A PNG imported from TS and the same PNG referenced by a CSS Module's `url()` both end up as data URIs in the Page, with no reference to a file.
+- **ASSET-1 (M1)** A PNG imported from TS and the same PNG referenced by a CSS Module's `url()` both end up as data URIs in the Page, with no reference to a file.
 - **ASSET-2 (M3)** Under the default target, a PNG ships as AVIF. Under a target without AVIF but with WebP, it ships as WebP. Under a target with neither, it ships as the original.
 - **ASSET-3 (M3)** A raster whose converted form isn't smaller than the original ships as the original.
 - **ASSET-4 (M3)** An animated GIF ships as animated WebP. An AVIF or WebP input without a query ships byte-identical.
@@ -142,7 +142,7 @@ Check's warnings for oversized images and remote assets are listed in [check.md]
 - **An SVG data URI can't take `currentColor`.**
 - **SVGO's `floatPrecision`** stays at the default, because a lower precision is lossy and its fidelity wasn't checked.
 - **Remote assets** stay remote, so a Page that uses them isn't self-contained.
-- **Query declarations** are generated per distinct query. TypeScript 7.1's import-attribute modules could replace them once 7.1 is stable, but Vite drops import attributes today.
+- **Query declarations** are generated per distinct query ([Import-attribute asset types](README.md#import-attribute-asset-types) is not in v0).
 
 ## Decided in
 

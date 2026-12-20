@@ -7,7 +7,7 @@ The Companion gives the Author the framework and Library knowledge it needs at m
 ## Interface
 
 - **Docs:** `node_modules/solofold/docs/*.md`, one topic per file.
-- **Design-system component entries:** generated, shipped pre-generated in the package, with a design-system docs index ([design-system.md](design-system.md)).
+- **Design-system component entries:** generated, shipped pre-generated in the package, with a design-system docs index.
 - **Library index:** `.solofold/library/index.md` ([library.md](library.md)).
 - **`AGENTS.md` block:** a Solofold block between markers, in the Project's `AGENTS.md`. Its opening marker records the version that wrote it: `<!-- solofold 0.4.2 -->`.
 - **`CLAUDE.md`:** one line, `@AGENTS.md`, because Claude Code reads `AGENTS.md` only when no `CLAUDE.md` exists.
@@ -50,15 +50,15 @@ There is no skill, MCP server, docs CLI or hook in v0.
   | `state.md` | VanJS state, including the anchor `#reads-run-once` | M1 |
   | `page.tsx` and the `index.html` shell | the default export, what the shell holds and what the build injects | M1 |
   | Commands and diagnostics | `build`, `check`, and the codes they emit | M1 |
-  | `upgrading.md` | the four upgrade steps ([packaging.md](packaging.md)) | M1 |
+  | `upgrading.md` | the four upgrade steps ([packaging.md](packaging.md)) | M6 |
   | CSS | CSS Modules, layers, tokens | M3 |
-  | Assets | full-resolution images in `src/` sized with `?w=`/`?h=`; `?lossless` and `?inline`; an animated AVIF encoded with `avifenc` passes through untouched; named imports for large JSON; a system fallback in `font-family`; `fontRanges` for input in other scripts | M3 |
+  | `assets.md` | the topics listed in [assets.md](assets.md#the-assetsmd-doc) | M3 |
   | `routing.md` | hash routes under `#/`, no `pushState`, the `hydrate` deep-link flash | M3 |
   | `persistence.md` | guarded storage access, a validated fallback, saving in `van.derive`, keys prefixed with `<package.json name>:`, the `hydrate` flash | M3 |
   | Design system | components, the Theme recipe, icons from `lucide` on npm | M4 |
   | Render modes | `render`: `client`, `static`, `hydrate`; `pack` | M5 |
 
-  `routing.md`, `persistence.md` and the assets doc are reached through the docs index only, with no trap line in the block.
+  `routing.md`, `persistence.md` and `assets.md` are reached through the docs index only, with no trap line in the block.
 - **Accuracy:** guides are hand-written. Every code example in them is compiled and type-checked in Solofold's CI, and each trap's example actually runs.
 - **Component entries:** for the design system and the Library, entries are generated from each component's TypeScript props and its one-line doc comment, by one generator shared by both. Design-system entries ship pre-generated in the package. Library entries are generated into `.solofold/library/` ([library.md](library.md)).
 - **Commands in docs** are named as `solofold <cmd>`, never as a spelled invocation ([diagnostics.md](diagnostics.md)).

@@ -22,9 +22,7 @@
   - `size.txt`: the full per-module size table
   - `network.txt`: every request the Page made
   - for a `hydrate` Page with a snapshot mismatch, the diff file that the diagnostic names
-- **What check needs from the build:**
-  - The build always writes an external source map to `.solofold/page.js.map`, so the Page pays nothing for it.
-  - The Page's script carries a `//# sourceURL=` comment, so stack frames stay identifiable after unpacking.
+- **What check needs from the build:** the external source map and the `//# sourceURL=` comment ([build.md](build.md#source-map)).
 - **Toolchain dependencies:** `playwright-core` and chrome-headless-shell (shared with prerender, [build.md](build.md)), `axe-core`, `eslint`, `eslint-plugin-baseline-js` and `@eslint/css`.
 
 ## Behavior
@@ -46,7 +44,7 @@
 - **Engine:** Playwright driving chrome-headless-shell, the same binary as prerender.
 - **URL:** the Page loads as a `file://` URL.
 - **Viewport:** 1280×720, the same as the eval graders.
-- **Settling:** the prerender rule: `load`, then 100 ms without DOM changes, capped at 5 s.
+- **Settling:** the same rule as prerender's snapshot ([build.md](build.md#prerender)).
 - **Process:** one browser launch per run and no daemon. The run ends with `process.exit()`, because `browser.close()` took about 30 s in the research.
 - **The Page as shipped:** a `client` Page is tested packed whenever it ships packed. A `static` Page gets no extra step.
 
@@ -207,7 +205,6 @@ Check also passes through third-party codes: `axe/<rule>` and `baseline/<feature
 - **CHECK-3 (M1)** A Page that logs `location.protocol`, `innerWidth` and `innerHeight` through `console.warn` shows `file:` and 1280×720 in check's warnings.
 - **CHECK-4 (M1)** An exception thrown at load, and a rejected promise nobody handles, each yield `sf/uncaught-error` and exit 1.
 - **CHECK-5 (M1)** `console.error` yields `sf/console-error` and exit 1. `console.warn` alone yields `sf/console-warn` and exit 0.
-- **CHECK-6 (M1)** `.solofold/page.js.map` exists after the build. `dist/page.html` contains a `//# sourceURL=` comment and no source map.
 - **CHECK-7 (M1)** An error thrown in `src/List.tsx` is located at its line in `src/List.tsx`, and no reported frame points into VanJS or Solofold internals. An error thrown inside an npm package names that package.
 - **CHECK-8 (M1)** A button without an accessible name yields an axe error and exit 1. A violation of impact `moderate` or `minor` yields a warning and exit 0.
 - **CHECK-9 (M1)** A color pair that fails contrast only in dark mode is reported.
