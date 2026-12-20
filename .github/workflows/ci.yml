@@ -14,9 +14,9 @@ jobs:
         # The floor and the latest release of each supported line (packaging.md).
         node: [22.12.0, 22, 24.11.0, 24, 26.13.0, 26]
     steps:
-      - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           check-latest: true
