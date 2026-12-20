@@ -34,6 +34,13 @@ GitHub shares one number space across issues and PRs, so a bare `#42` may be eit
 
 Create a GitHub issue.
 
+## Ticket body
+
+A ticket that `/to-tickets` publishes carries two more sections after **Acceptance criteria**, so the session that implements it reads no other ticket to learn its bounds:
+
+- **`## Seams`**: the public interfaces its tests go through, one line each with what a test there catches. These are the pre-agreed seams for `/tdd`.
+- **`## Owned elsewhere`**: work a reader would expect in this ticket that another ticket owns, one line each as `<what> → #<n>`. Omit the section when there is none.
+
 ## When a skill says "fetch the relevant ticket"
 
 Read it as in **Read an issue** above.
