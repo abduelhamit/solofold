@@ -113,21 +113,24 @@ const clicks = { react: van.state(0), van: van.state(0) };
 Object.assign(window, { count, text, done, choice, w, clicks });
 const Items = () => <><li>a</li><li>b</li></>;
 export default () => (
-  <main>
-    <ul id="items"><Items /></ul>
-    <p id="state">{count}</p>
-    <p id="fn">{() => count.val * 2}</p>
-    <input id="text" value={text} />
-    <span id="react" className="c" htmlFor="x" onClick={() => clicks.react.val++}>React</span>
-    <span id="van" class="c" for="x" onclick={() => clicks.van.val++}>VanJS</span>
-    <input id="unchecked" type="checkbox" checked={false} />
-    <input id="checked" type="checkbox" checked={true} />
-    <input id="done" type="checkbox" checked={done} />
-    <select id="b" value="b"><option>a</option><option>b</option><option>c</option></select>
-    <select id="choice" value={choice}><option>a</option><option>b</option><option>c</option></select>
-    <div id="w" style={() => \`--w: \${w.val}px\`} />
-    <select id="choice-fn" value={() => choice.val}><option>a</option><option>b</option><option>c</option></select>
-  </main>
+  <>
+    <main>
+      <ul id="items"><Items /></ul>
+      <p id="state">{count}</p>
+      <p id="fn">{() => count.val * 2}</p>
+      <input id="text" value={text} />
+      <span id="react" className="c" htmlFor="x" onClick={() => clicks.react.val++}>React</span>
+      <span id="van" class="c" for="x" onclick={() => clicks.van.val++}>VanJS</span>
+      <input id="unchecked" type="checkbox" checked={false} />
+      <input id="checked" type="checkbox" checked={true} />
+      <input id="done" type="checkbox" checked={done} />
+      <select id="b" value="b"><option>a</option><option>b</option><option>c</option></select>
+      <select id="choice" value={choice}><option>a</option><option>b</option><option>c</option></select>
+      <div id="w" style={() => \`--w: \${w.val}px\`} />
+      <select id="choice-fn" value={() => choice.val}><option>a</option><option>b</option><option>c</option></select>
+    </main>
+    {count}
+  </>
 );
 `;
 let jsxBuilt: Promise<string> | undefined;
@@ -192,9 +195,11 @@ test("AUTH-9: a component returning a fragment puts its items directly into the 
   const page = await jsxPage();
   assert.deepEqual(await page.locator("#items").evaluate((ul) => [...ul.children].map((li) => li.outerHTML)), ["<li>a</li>", "<li>b</li>"]);
 
-  const root = await project("starter", { "src/page.tsx": `export default () => <><h1>a</h1><p>b</p></>;\n` });
-  assert.equal(build(root).status, 0);
-  assert.equal(await (await load(root)).locator("#root").innerHTML(), "<h1>a</h1><p>b</p>");
+  // The Page's root is a fragment whose last item is `{count}`.
+  const root = () => page.locator("#root").evaluate((root) => [[...root.children].map((el) => el.tagName), root.lastChild!.textContent]);
+  assert.deepEqual(await root(), [["MAIN"], "1"]);
+  await set(page, "count", 2);
+  assert.deepEqual(await root(), [["MAIN"], "2"]);
 });
 
 // A property name VanJS's minified state objects keep.
