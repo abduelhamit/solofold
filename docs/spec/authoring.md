@@ -41,7 +41,7 @@ These exports are part of the semver contract ([packaging.md](packaging.md)).
 The Companion teaches these, and [diagnostics.md](diagnostics.md#vanjs-trap-detectors) turns each trap into a type error or a build warning:
 
 - **Reads run once.** A component body and a plain `.val` read run once. To update the DOM, bind a `State` (`{count}`, `value={text}`) or wrap the read in a function (`{() => count.val * 2}`).
-- **A function child returns one node** or a primitive.
+- **A function child returns one node** or a primitive. A fragment isn't one node, and the adapter throws on it.
 - **State is replaced, never mutated:** `todos.val = [...todos.val, x]`.
 
 ### JSX adapter
@@ -49,9 +49,9 @@ The Companion teaches these, and [diagnostics.md](diagnostics.md#vanjs-trap-dete
 Solofold owns and maintains the adapter and its element types, in the `solofold` package. The published `vanjs-jsx` isn't used.
 
 - **Compilation:** each intrinsic element compiles to a `van.tags` call, so props, `State` bindings and function bindings keep VanJS semantics. A function component is called with its props.
-- **React spellings** are mapped: `className` to `class`, `htmlFor` to `for`, and every `on<Upper>…` handler (`onClick`) to its lowercase property (`onclick`). The VanJS spellings work too.
+- **React spellings** are mapped: `className` to `class`, `htmlFor` to `for`, `onDoubleClick` to `ondblclick`, and every other `on<Upper>…` handler (`onClick`) to its lowercase property (`onclick`). VanJS listens only in the bubble phase, so a capture-phase handler (`onClickCapture`) throws. The VanJS spellings work too.
 - **Properties:** a prop that the DOM element has as a property is set as a property. So boolean props such as `checked={false}` and `disabled` work, and `value` sets the current value.
-- **`<select value>`** selects the matching option. The adapter sets `value` as a property once the options exist, so the Author never meets VanJS's attribute trap.
+- **`<select value>`** selects the matching option. The adapter sets `value` as a property once the options exist, and again whenever they change, so the Author never meets VanJS's attribute trap.
 - **`style`** takes a string, a `State` of a string, or a function returning one. It doesn't accept an object. Runtime values go in custom properties ([styling.md](styling.md#inline-styles)).
 - **Types:**
   - Intrinsic elements are typed from the DOM's element types. Each prop takes the property's type, a `State` of it, or a function returning it.

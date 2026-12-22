@@ -108,9 +108,9 @@ test("AUTH-2: without `render`, the Page ships an empty mount point that is fill
 
 // One Page exercises the JSX adapter, built once. Its states are on `window` for the tests to change.
 const JSX_PAGE = `import van from "vanjs-core";
-const count = van.state(1), text = van.state("a"), done = van.state(false), choice = van.state("a"), w = van.state(1);
-const clicks = { react: van.state(0), van: van.state(0) };
-Object.assign(window, { count, text, done, choice, w, clicks });
+const count = van.state(1), text = van.state("a"), done = van.state(false), choice = van.state("a"), w = van.state(1), opts = van.state(["a", "b"]);
+const clicks = { react: van.state(0), van: van.state(0), dbl: van.state(0) };
+Object.assign(window, { count, text, done, choice, w, opts, clicks });
 const Items = () => <><li>a</li><li>b</li></>;
 export default () => (
   <>
@@ -121,6 +121,8 @@ export default () => (
       <input id="text" value={text} />
       <span id="react" className="c" htmlFor="x" onClick={() => clicks.react.val++}>React</span>
       <span id="van" class="c" for="x" onclick={() => clicks.van.val++}>VanJS</span>
+      <span id="dbl" onDoubleClick={() => clicks.dbl.val++}>Double</span>
+      <p id="capture">{() => <b onClickCapture={() => {}} />}</p>
       <input id="unchecked" type="checkbox" checked={false} />
       <input id="checked" type="checkbox" checked={true} />
       <input id="done" type="checkbox" checked={done} />
@@ -128,6 +130,8 @@ export default () => (
       <select id="choice" value={choice}><option>a</option><option>b</option><option>c</option></select>
       <div id="w" style={() => \`--w: \${w.val}px\`} />
       <select id="choice-fn" value={() => choice.val}><option>a</option><option>b</option><option>c</option></select>
+      <select id="opts" value={choice}>{() => <optgroup>{opts.val.map((o) => <option>{o}</option>)}</optgroup>}</select>
+      <p id="fn-fragment">{() => <><b>a</b><b>b</b></>}</p>
     </main>
     {count}
   </>
@@ -164,6 +168,12 @@ test("AUTH-4: className, htmlFor and onClick behave like class, for and onclick"
     await span.click();
   }
   assert.deepEqual(await page.evaluate(() => [(window as any).clicks.react.val, (window as any).clicks.van.val]), [1, 1]);
+
+  await page.locator("#dbl").dblclick();
+  assert.equal(await page.evaluate(() => (window as any).clicks.dbl.val), 1);
+  // VanJS can't listen in the capture phase, so the handler fails loudly rather than never firing.
+  assert.equal(await page.locator("#capture").innerHTML(), "");
+  assert.ok((await page.consoleMessages()).some((m) => m.text().includes("<b onClickCapture>: capture-phase handlers aren't supported")));
 });
 
 test("AUTH-5: checked={false} is unchecked, checked={true} checked, and checked={done} follows done", async () => {
@@ -181,6 +191,12 @@ test("AUTH-6: <select value> selects its option at load, and value={choice} foll
   await set(page, "choice", "c");
   assert.equal(await page.locator("#choice").inputValue(), "c");
   assert.equal(await page.locator("#choice-fn").inputValue(), "c");
+
+  // Re-rendered options keep the selection, even when the value arrives before its option.
+  await set(page, "opts", ["b", "c", "a"]);
+  assert.equal(await page.locator("#opts").inputValue(), "c");
+  await page.evaluate(() => ((window as any).choice.val = "x", (window as any).opts.val = ["a", "x"]));
+  assert.equal(await page.locator("#opts").inputValue(), "x");
 });
 
 test("AUTH-8: a style function updates the custom property", async () => {
@@ -200,6 +216,10 @@ test("AUTH-9: a component returning a fragment puts its items directly into the 
   assert.deepEqual(await root(), [["MAIN"], "1"]);
   await set(page, "count", 2);
   assert.deepEqual(await root(), [["MAIN"], "2"]);
+
+  // VanJS would drop the binding on its first update, so the fragment fails loudly rather than going stale.
+  assert.equal(await page.locator("#fn-fragment").innerHTML(), "");
+  assert.ok((await page.consoleMessages()).some((m) => m.text().includes("A function child returned a fragment")));
 });
 
 // A property name VanJS's minified state objects keep.
