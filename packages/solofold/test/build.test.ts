@@ -118,8 +118,8 @@ export default () => (
     <p id="state">{count}</p>
     <p id="fn">{() => count.val * 2}</p>
     <input id="text" value={text} />
-    <label id="react" className="c" htmlFor="x" onClick={() => clicks.react.val++}>React</label>
-    <label id="van" class="c" for="x" onclick={() => clicks.van.val++}>VanJS</label>
+    <span id="react" className="c" htmlFor="x" onClick={() => clicks.react.val++}>React</span>
+    <span id="van" class="c" for="x" onclick={() => clicks.van.val++}>VanJS</span>
     <input id="unchecked" type="checkbox" checked={false} />
     <input id="checked" type="checkbox" checked={true} />
     <input id="done" type="checkbox" checked={done} />
@@ -155,10 +155,10 @@ test("AUTH-3: a bound State, a function child and a bound value follow their Sta
 test("AUTH-4: className, htmlFor and onClick behave like class, for and onclick", async () => {
   const page = await jsxPage();
   for (const id of ["react", "van"]) {
-    const label = page.locator(`#${id}`);
-    assert.equal(await label.getAttribute("class"), "c", id);
-    assert.equal(await label.getAttribute("for"), "x", id);
-    await label.click();
+    const span = page.locator(`#${id}`);
+    assert.equal(await span.getAttribute("class"), "c", id);
+    assert.equal(await span.getAttribute("for"), "x", id);
+    await span.click();
   }
   assert.deepEqual(await page.evaluate(() => [(window as any).clicks.react.val, (window as any).clicks.van.val]), [1, 1]);
 });
@@ -191,6 +191,10 @@ test("AUTH-8: a style function updates the custom property", async () => {
 test("AUTH-9: a component returning a fragment puts its items directly into the parent", async () => {
   const page = await jsxPage();
   assert.deepEqual(await page.locator("#items").evaluate((ul) => [...ul.children].map((li) => li.outerHTML)), ["<li>a</li>", "<li>b</li>"]);
+
+  const root = await project("starter", { "src/page.tsx": `export default () => <><h1>a</h1><p>b</p></>;\n` });
+  assert.equal(build(root).status, 0);
+  assert.equal(await (await load(root)).locator("#root").innerHTML(), "<h1>a</h1><p>b</p>");
 });
 
 // A property name VanJS's minified state objects keep.

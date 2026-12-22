@@ -50,9 +50,10 @@ function mount(pagePath: string): Plugin {
       ],
     },
     resolveId: (id) => (id === ENTRY ? ENTRY : undefined),
+    // A root fragment returns an array, possibly nested.
     load: (id) =>
       id === ENTRY
-        ? `import Page from ${JSON.stringify(pagePath)};\ndocument.getElementById(${JSON.stringify(MOUNT_ID)}).append(Page());`
+        ? `import Page from ${JSON.stringify(pagePath)};\ndocument.getElementById(${JSON.stringify(MOUNT_ID)}).append(...[Page()].flat(Infinity));`
         : undefined,
   };
 }
