@@ -2,15 +2,12 @@ import van, { type ChildDom, type Props } from "vanjs-core";
 
 type JsxProps = Props & { children?: ChildDom };
 
-// VanJS tells a `State` by its prototype.
 const stateProto = Object.getPrototypeOf(van.state(0));
 const isState = (v: unknown) => Object.getPrototypeOf(v ?? 0) === stateProto;
-// VanJS would set these as properties, which elements other than <label> and <output> lack for `htmlFor`.
-// React spells the event "dblclick" `onDoubleClick`.
 const RENAMED: Record<string, string> = { className: "class", htmlFor: "for", onDoubleClick: "ondblclick" };
 // VanJS listens for the event `k.slice(2)`, so `onClick` would wait for "Click".
 const ON_EVENT = /^on[A-Z]/;
-// VanJS has no capture phase, so `onClickCapture` would wait for "clickcapture". "gotpointercapture" and "lostpointercapture" are real events.
+// "gotpointercapture" and "lostpointercapture" are real events.
 const CAPTURE = /^on(?!(Got|Lost)PointerCapture$)[A-Z]\w*Capture$/;
 
 // VanJS keeps a function child's binding by the node it returns, and a fragment's node is empty and detached once added,

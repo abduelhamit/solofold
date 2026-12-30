@@ -106,7 +106,6 @@ test("AUTH-2: without `render`, the Page ships an empty mount point that is fill
   assert.equal(await (await load(dir)).locator("body > * > main > h1").count(), 1);
 });
 
-// One Page exercises the JSX adapter, built once. Its states are on `window` for the tests to change.
 const JSX_PAGE = `import van from "vanjs-core";
 const count = van.state(1), text = van.state("a"), done = van.state(false), choice = van.state("a"), w = van.state(1), opts = van.state(["a", "b"]);
 const clicks = { react: van.state(0), van: van.state(0), dbl: van.state(0) };
@@ -146,7 +145,7 @@ const jsxPage = async () => {
   }));
   return load(dir);
 };
-/** Sets `window[name].val` in the Page; VanJS has updated the DOM by the next call. */
+/** VanJS has updated the DOM by the next call. */
 const set = (page: Page, name: string, value: unknown) =>
   page.evaluate(([name, value]) => ((window as any)[name].val = value), [name, value] as const);
 
@@ -171,7 +170,6 @@ test("AUTH-4: className, htmlFor and onClick behave like class, for and onclick"
 
   await page.locator("#dbl").dblclick();
   assert.equal(await page.evaluate(() => (window as any).clicks.dbl.val), 1);
-  // VanJS can't listen in the capture phase, so the handler fails loudly rather than never firing.
   assert.equal(await page.locator("#capture").innerHTML(), "");
   assert.ok((await page.consoleMessages()).some((m) => m.text().includes("<b onClickCapture>: capture-phase handlers aren't supported")));
 });
@@ -217,7 +215,6 @@ test("AUTH-9: a component returning a fragment puts its items directly into the 
   await set(page, "count", 2);
   assert.deepEqual(await root(), [["MAIN"], "2"]);
 
-  // VanJS would drop the binding on its first update, so the fragment fails loudly rather than going stale.
   assert.equal(await page.locator("#fn-fragment").innerHTML(), "");
   assert.ok((await page.consoleMessages()).some((m) => m.text().includes("A function child returned a fragment")));
 });
