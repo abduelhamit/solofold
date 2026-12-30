@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { chromium, type Browser, type BrowserContext } from "playwright-core";
+import { chromium, type Browser, type BrowserContext, type Page } from "playwright-core";
 
 // Tests run compiled, from dist/test/.
 const pkg = fileURLToPath(new URL("../..", import.meta.url));
@@ -104,6 +104,119 @@ test("AUTH-2: without `render`, the Page ships an empty mount point that is fill
   await noJs.close();
 
   assert.equal(await (await load(dir)).locator("body > * > main > h1").count(), 1);
+});
+
+const JSX_PAGE = `import van from "vanjs-core";
+const count = van.state(1), text = van.state("a"), done = van.state(false), choice = van.state("a"), w = van.state(1), opts = van.state(["a", "b"]);
+const clicks = { react: van.state(0), van: van.state(0), dbl: van.state(0) };
+Object.assign(window, { count, text, done, choice, w, opts, clicks });
+const Items = () => <><li>a</li><li>b</li></>;
+export default () => (
+  <>
+    <main>
+      <ul id="items"><Items /></ul>
+      <p id="state">{count}</p>
+      <p id="fn">{() => count.val * 2}</p>
+      <input id="text" value={text} />
+      <span id="react" className="c" htmlFor="x" onClick={() => clicks.react.val++}>React</span>
+      <span id="van" class="c" for="x" onclick={() => clicks.van.val++}>VanJS</span>
+      <span id="dbl" onDoubleClick={() => clicks.dbl.val++}>Double</span>
+      <p id="capture">{() => <b onClickCapture={() => {}} />}</p>
+      <input id="unchecked" type="checkbox" checked={false} />
+      <input id="checked" type="checkbox" checked={true} />
+      <input id="done" type="checkbox" checked={done} />
+      <select id="b" value="b"><option>a</option><option>b</option><option>c</option></select>
+      <select id="choice" value={choice}><option>a</option><option>b</option><option>c</option></select>
+      <div id="w" style={() => \`--w: \${w.val}px\`} />
+      <select id="choice-fn" value={() => choice.val}><option>a</option><option>b</option><option>c</option></select>
+      <select id="opts" value={choice}>{() => <optgroup>{opts.val.map((o) => <option>{o}</option>)}</optgroup>}</select>
+      <p id="fn-fragment">{() => <><b>a</b><b>b</b></>}</p>
+    </main>
+    {count}
+  </>
+);
+`;
+let jsxBuilt: Promise<string> | undefined;
+const jsxPage = async () => {
+  const dir = await (jsxBuilt ??= project("starter", { "src/page.tsx": JSX_PAGE }).then((dir) => {
+    const { status, stderr } = build(dir);
+    assert.equal(status, 0, stderr);
+    return dir;
+  }));
+  return load(dir);
+};
+/** VanJS has updated the DOM by the next call. */
+const set = (page: Page, name: string, value: unknown) =>
+  page.evaluate(([name, value]) => ((window as any)[name].val = value), [name, value] as const);
+
+test("AUTH-3: a bound State, a function child and a bound value follow their State", async () => {
+  const page = await jsxPage();
+  await set(page, "count", 5);
+  await set(page, "text", "b");
+  assert.equal(await page.locator("#state").textContent(), "5");
+  assert.equal(await page.locator("#fn").textContent(), "10");
+  assert.equal(await page.locator("#text").inputValue(), "b");
+});
+
+test("AUTH-4: className, htmlFor and onClick behave like class, for and onclick", async () => {
+  const page = await jsxPage();
+  for (const id of ["react", "van"]) {
+    const span = page.locator(`#${id}`);
+    assert.equal(await span.getAttribute("class"), "c", id);
+    assert.equal(await span.getAttribute("for"), "x", id);
+    await span.click();
+  }
+  assert.deepEqual(await page.evaluate(() => [(window as any).clicks.react.val, (window as any).clicks.van.val]), [1, 1]);
+
+  await page.locator("#dbl").dblclick();
+  assert.equal(await page.evaluate(() => (window as any).clicks.dbl.val), 1);
+  assert.equal(await page.locator("#capture").innerHTML(), "");
+  assert.ok((await page.consoleMessages()).some((m) => m.text().includes("<b onClickCapture>: capture-phase handlers aren't supported")));
+});
+
+test("AUTH-5: checked={false} is unchecked, checked={true} checked, and checked={done} follows done", async () => {
+  const page = await jsxPage();
+  assert.equal(await page.locator("#unchecked").isChecked(), false);
+  assert.equal(await page.locator("#checked").isChecked(), true);
+  assert.equal(await page.locator("#done").isChecked(), false);
+  await set(page, "done", true);
+  assert.equal(await page.locator("#done").isChecked(), true);
+});
+
+test("AUTH-6: <select value> selects its option at load, and value={choice} follows choice", async () => {
+  const page = await jsxPage();
+  assert.equal(await page.locator("#b").inputValue(), "b");
+  await set(page, "choice", "c");
+  assert.equal(await page.locator("#choice").inputValue(), "c");
+  assert.equal(await page.locator("#choice-fn").inputValue(), "c");
+
+  // Re-rendered options keep the selection, even when the value arrives before its option.
+  await set(page, "opts", ["b", "c", "a"]);
+  assert.equal(await page.locator("#opts").inputValue(), "c");
+  await page.evaluate(() => ((window as any).choice.val = "x", (window as any).opts.val = ["a", "x"]));
+  assert.equal(await page.locator("#opts").inputValue(), "x");
+});
+
+test("AUTH-8: a style function updates the custom property", async () => {
+  const page = await jsxPage();
+  const width = () => page.locator("#w").evaluate((div) => getComputedStyle(div).getPropertyValue("--w"));
+  assert.equal(await width(), "1px");
+  await set(page, "w", 7);
+  assert.equal(await width(), "7px");
+});
+
+test("AUTH-9: a component returning a fragment puts its items directly into the parent", async () => {
+  const page = await jsxPage();
+  assert.deepEqual(await page.locator("#items").evaluate((ul) => [...ul.children].map((li) => li.outerHTML)), ["<li>a</li>", "<li>b</li>"]);
+
+  // The Page's root is a fragment whose last item is `{count}`.
+  const root = () => page.locator("#root").evaluate((root) => [[...root.children].map((el) => el.tagName), root.lastChild!.textContent]);
+  assert.deepEqual(await root(), [["MAIN"], "1"]);
+  await set(page, "count", 2);
+  assert.deepEqual(await root(), [["MAIN"], "2"]);
+
+  assert.equal(await page.locator("#fn-fragment").innerHTML(), "");
+  assert.ok((await page.consoleMessages()).some((m) => m.text().includes("A function child returned a fragment")));
 });
 
 // A property name VanJS's minified state objects keep.

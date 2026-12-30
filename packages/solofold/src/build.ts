@@ -1,5 +1,6 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { brotliCompressSync, gzipSync } from "node:zlib";
 import { build as viteBuild, type Plugin, type Rolldown } from "vite";
 
@@ -16,6 +17,8 @@ export async function build(root: string): Promise<string> {
     publicDir: false,
     css: { postcss: {} },
     logLevel: "silent",
+    // The Page and the JSX adapter share Solofold's pinned VanJS; the Project doesn't list it.
+    resolve: { alias: [{ find: /^vanjs-core$/, replacement: fileURLToPath(import.meta.resolve("vanjs-core")) }] },
     oxc: { jsx: { runtime: "automatic", importSource: "solofold" } },
     build: { write: false },
     plugins: [mount(join(root, "src/page.tsx"))],
